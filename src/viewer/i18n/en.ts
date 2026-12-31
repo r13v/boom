@@ -586,6 +586,7 @@ export const en = {
 	"landing.release": "Release to open",
 	"landing.dropChoose": "or click to choose a .boom.zip file.",
 	"landing.dropLocal": "It opens in this browser and goes nowhere.",
+	"landing.eyebrow": "Open source · Chrome extension",
 	"landing.title": "The bug is already recorded",
 	"landing.lead":
 		"boom is a dashcam for QA in Chrome. It keeps the last five minutes of a test stand tab, and one key turns a bug into a report file.",
@@ -594,7 +595,7 @@ export const en = {
 	"landing.demoOpening": "Opening the demo report…",
 	"landing.demoLoading": "Loading the demo report… {progress}",
 	"landing.cta":
-		"Not sure yet? Open a real report of a hotel search on a test stand.",
+		"Not sure yet? Open a real report of a promo code that a demo shop refused.",
 	"landing.ctaWord": "replay",
 	"landing.footerInstall": "Install and update",
 	"landing.footerDemo": "Demo report",
@@ -676,6 +677,11 @@ export const en = {
 	"landing.installSteps":
 		"Then, once, in <code>chrome://extensions</code>: turn on Developer mode and keep it on, drag the <b>extension</b> folder that the command opened onto the page, and pin boom.",
 	"landing.updateNow": "To update now",
+	"landing.sourceTitle": "Build it in one command",
+	"landing.sourceLead":
+		"boom is not in the Chrome Web Store yet. The command needs Git and mise.",
+	"landing.sourceSteps":
+		"Then, once, in <code>chrome://extensions</code>: turn on Developer mode, click <b>Load unpacked</b>, choose the folder <code>boom/.output/chrome-mv3</code>, and pin boom.",
 
 	"file.unnamed": "The file",
 	"file.notReport": "{file} is not a boom report",

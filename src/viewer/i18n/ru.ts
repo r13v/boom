@@ -600,6 +600,7 @@ export const ru: Record<MessageId, string> = {
 	"landing.release": "Отпустите, чтобы открыть",
 	"landing.dropChoose": "или нажмите и выберите файл .boom.zip.",
 	"landing.dropLocal": "Он откроется прямо в браузере и никуда не уйдёт.",
+	"landing.eyebrow": "Open source · расширение Chrome",
 	"landing.title": "Баг уже записан",
 	"landing.lead":
 		"boom — видеорегистратор для QA в Chrome. Он хранит последние пять минут вкладки тестового стенда, а одно нажатие превращает баг в файл отчёта.",
@@ -608,7 +609,7 @@ export const ru: Record<MessageId, string> = {
 	"landing.demoOpening": "Открываем демо-отчёт…",
 	"landing.demoLoading": "Загружаем демо-отчёт… {progress}",
 	"landing.cta":
-		"Ещё сомневаетесь? Откройте настоящий отчёт о поиске отелей на тестовом стенде.",
+		"Ещё сомневаетесь? Откройте настоящий отчёт о промокоде, который не принял демо-магазин.",
 	"landing.ctaWord": "смотреть",
 	"landing.footerInstall": "Установка и обновление",
 	"landing.footerDemo": "Демо-отчёт",
@@ -689,6 +690,11 @@ export const ru: Record<MessageId, string> = {
 	"landing.installSteps":
 		"Затем один раз в <code>chrome://extensions</code>: включите режим разработчика и не выключайте его, перетащите на страницу папку <b>extension</b>, которую открыла команда, и закрепите boom на панели.",
 	"landing.updateNow": "Обновить прямо сейчас",
+	"landing.sourceTitle": "Сборка одной командой",
+	"landing.sourceLead":
+		"boom пока нет в Chrome Web Store. Команде нужны Git и mise.",
+	"landing.sourceSteps":
+		"Затем один раз в <code>chrome://extensions</code>: включите режим разработчика, нажмите <b>Загрузить распакованное расширение</b>, выберите папку <code>boom/.output/chrome-mv3</code> и закрепите boom на панели.",
 
 	"file.unnamed": "Файл",
 	"file.notReport": "{file} — не отчёт boom",

@@ -20,7 +20,7 @@ type LandingProps = {
 
 /**
  * The start page of the boom site: it sells boom, opens a report file and the demo report, and tells how to install.
- * The red record dot of the logo is the one motif: the drop target, the disc of the showcase, the button shape.
+ * The red record dot of the logo is the one accent: the drop target, the glow behind the screenshots, the live marks.
  */
 export function Landing({
 	dragging,
@@ -44,7 +44,7 @@ export function Landing({
 
 			<main>
 				<section className="hero">
-					<label className={dragging ? "hero-dot dragging" : "hero-dot"}>
+					<label className={dragging ? "hero-drop dragging" : "hero-drop"}>
 						<input
 							type="file"
 							accept=".zip"
@@ -52,8 +52,9 @@ export function Landing({
 							className="drop-input"
 							onChange={(event) => onFile(event.target.files?.[0])}
 						/>
-						<span className="hero-dot-text">
-							<span className="hero-dot-lead">
+						<span className="hero-drop-dot" />
+						<span className="hero-drop-text">
+							<span className="hero-drop-lead">
 								<FormattedMessage
 									id={dragging ? "landing.release" : "landing.drop"}
 								/>
@@ -67,6 +68,9 @@ export function Landing({
 						</span>
 					</label>
 					<div className="hero-copy">
+						<p className="hero-eyebrow">
+							<FormattedMessage id="landing.eyebrow" />
+						</p>
 						<h1>
 							<FormattedMessage id="landing.title" />
 						</h1>
@@ -76,7 +80,7 @@ export function Landing({
 						<div className="hero-actions">
 							<button
 								type="button"
-								className="dot-button"
+								className="button-primary"
 								aria-busy={Boolean(demoLoad)}
 								onClick={onDemo}
 							>
@@ -93,6 +97,17 @@ export function Landing({
 								{error}
 							</p>
 						)}
+					</div>
+					<div className="hero-shot">
+						<img
+							src={reportShot}
+							alt={intl.formatMessage(
+								{ id: "landing.shotAlt" },
+								{ part: intl.formatMessage({ id: "landing.part.replay" }) },
+							)}
+							width={SHOT_WIDTH}
+							height={SHOT_HEIGHT}
+						/>
 					</div>
 				</section>
 
@@ -134,8 +149,9 @@ export function Landing({
 					<FormattedMessage id="landing.footerNote" />
 				</p>
 			</footer>
-			{/* Last in the DOM, so the first Tab reaches the drop target; CSS puts the switch in the top corner. */}
-			<div className="landing-locale">
+			{/* Last in the DOM, so the first Tab reaches the drop target; CSS puts them in the top corner. */}
+			<div className="landing-tools">
+				<a href={OPEN_REPOSITORY}>GitHub</a>
 				<LocaleSwitch />
 			</div>
 		</div>
@@ -396,9 +412,6 @@ function Showcase() {
 	return (
 		<section className="showcase" aria-labelledby="showcase-heading">
 			<div className={`showcase-stage disc-${part.disc}`} data-reveal>
-				<span className="showcase-ring outer" />
-				<span className="showcase-ring middle" />
-				<span className="showcase-ring inner" />
 				<div className="showcase-frame">
 					{PARTS.map((item, index) => (
 						<img
@@ -562,6 +575,44 @@ function Tile({
 	)
 }
 
+/** The open repository of boom: the source of a build that the site does not give. */
+const OPEN_REPOSITORY = "https://github.com/r13v/boom"
+
+/** A site that serves the install scripts installs with one command; any other site tells how to build boom. */
+const Install = __BOOM_INSTALL_SCRIPTS__ ? ScriptInstall : SourceInstall
+
+function SourceInstall() {
+	const intl = useIntl()
+
+	return (
+		<section id="install" className="install" aria-labelledby="install-heading">
+			<div className="install-intro" data-reveal>
+				<h2 id="install-heading">
+					<FormattedMessage id="landing.sourceTitle" />
+				</h2>
+				<p>
+					<FormattedMessage id="landing.sourceLead" />
+				</p>
+			</div>
+			<div className="install-steps" data-reveal>
+				<Command
+					label={intl.formatMessage({ id: "landing.inTerminal" })}
+					command={`git clone ${OPEN_REPOSITORY}.git && cd boom && mise install && mise run install && npm run build`}
+				/>
+				<p>
+					<FormattedMessage
+						id="landing.sourceSteps"
+						values={{
+							code: (chunks) => <code>{chunks}</code>,
+							b: (chunks) => <b>{chunks}</b>,
+						}}
+					/>
+				</p>
+			</div>
+		</section>
+	)
+}
+
 type System = "unix" | "windows"
 
 /** The site that serves this page also serves the install scripts. */
@@ -578,7 +629,7 @@ const COMMANDS: Record<System, { install: string; update: string }> = {
 	},
 }
 
-function Install() {
+function ScriptInstall() {
 	const intl = useIntl()
 	const [system, setSystem] = useState<System>(() =>
 		navigator.userAgent.includes("Windows") ? "windows" : "unix",
