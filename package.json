@@ -10,6 +10,7 @@
 	},
 	"scripts": {
 		"dev": "wxt",
+		"zip": "wxt zip",
 		"build": "vite build && vite build --config vite.frame.config.ts && wxt build",
 		"typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
 		"test": "vitest run",

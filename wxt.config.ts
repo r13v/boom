@@ -26,7 +26,9 @@ export default defineConfig({
 		},
 	},
 	manifest: {
-		name: "boom",
+		// The title of the Chrome Web Store listing; Chrome shows the short name where space is tight.
+		name: "boom: bug reports with replay",
+		short_name: "boom",
 		// The file of a runtime plugin runs only in this page: no extension API, no origin, no network.
 		sandbox: { pages: ["plugin-frame.html"] },
 		content_security_policy: {
