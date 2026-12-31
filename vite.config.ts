@@ -9,9 +9,6 @@ export default defineConfig({
 	plugins: [react()],
 	define: {
 		__BOOM_REPO_URL__: JSON.stringify(process.env.BOOM_REPO_URL ?? ""),
-		__BOOM_INSTALL_SCRIPTS__: JSON.stringify(
-			Boolean(process.env.BOOM_INSTALL_SCRIPTS),
-		),
 	},
 	build: {
 		outDir: "../../dist/viewer",

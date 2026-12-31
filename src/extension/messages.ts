@@ -13,8 +13,6 @@ export type TabState = {
 	armed: boolean
 	/** Arming finished, including the reload of a tab opened from an armed page. */
 	ready?: boolean
-	/** A newer boom waits in the extension folder; it starts once nothing records or when QA restarts boom. */
-	updateReady?: string
 	/**
 	 * Chrome detached the debugger from an open tab: another extension put its frame into the page (a password
 	 * manager menu), which Chrome does not let boom debug. The buffer stays; boom attaches again when it can.
@@ -45,8 +43,6 @@ export type TabState = {
 
 export type BackgroundRequest =
 	| { type: "state"; tabId: number }
-	/** Reads the extension folder for a newer build; the popup asks after `state`, which does not wait for the read. */
-	| { type: "check-update"; tabId: number }
 	/** `replayMs` sets the Instant Replay length; the default is `INSTANT_REPLAY_MS`. */
 	| {
 			type: "arm"
@@ -62,8 +58,6 @@ export type BackgroundRequest =
 	| { type: "save-instant-replay"; tabId: number }
 	/** Opens the buffer in the editor page instead of downloading it. */
 	| { type: "open-editor"; tabId: number }
-	/** Restarts boom on the newer files in its folder; armed tabs stop recording. */
-	| { type: "apply-update"; tabId: number }
 	/**
 	 * Records the video of the armed tab into its Instant Replay. The popup gets `streamId` from
 	 * `tabCapture.getMediaStreamId`, which needs the gesture of QA.

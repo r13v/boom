@@ -681,15 +681,7 @@ export const ru: Record<MessageId, string> = {
 		"boom ничего не отправляет в сеть и скрывает пароли.",
 	"landing.tile.privateElement": "0 запросов",
 
-	"landing.installTitle": "Установка одной командой",
-	"landing.installLead":
-		"Без прав администратора. boom обновляется сам раз в час и перезапускается, когда ни одна вкладка не пишет.",
-	"landing.unix": "macOS и Linux",
 	"landing.inTerminal": "В терминале",
-	"landing.inPowerShell": "В PowerShell",
-	"landing.installSteps":
-		"Затем один раз в <code>chrome://extensions</code>: включите режим разработчика и не выключайте его, перетащите на страницу папку <b>extension</b>, которую открыла команда, и закрепите boom на панели.",
-	"landing.updateNow": "Обновить прямо сейчас",
 	"landing.sourceTitle": "Сборка одной командой",
 	"landing.sourceLead":
 		"boom пока нет в Chrome Web Store. Команде нужны Git и mise.",
@@ -757,10 +749,6 @@ export const ru: Record<MessageId, string> = {
 		"Буфер переполнен: самые старые события удалены раньше времени.",
 	"popup.load.full":
 		"Всегда записывать {host} полностью (сработает при следующем включении вкладки)",
-	"popup.updateReady": "Доступна новая версия boom {version}.",
-	"popup.updateReadyArmed":
-		"Доступна новая версия boom {version}. Перезапуск остановит запись этой вкладки.",
-	"popup.restart": "Перезапустить boom и обновить",
 	"popup.openReport": "Открыть отчёт",
 	"popup.openExtension": "Открыть расширение {id}…",
 	"popup.copyDraft": "Скопировать описание бага",

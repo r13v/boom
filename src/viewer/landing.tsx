@@ -578,10 +578,7 @@ function Tile({
 /** The open repository of boom: the source of a build that the site does not give. */
 const OPEN_REPOSITORY = "https://github.com/r13v/boom"
 
-/** A site that serves the install scripts installs with one command; any other site tells how to build boom. */
-const Install = __BOOM_INSTALL_SCRIPTS__ ? ScriptInstall : SourceInstall
-
-function SourceInstall() {
+function Install() {
 	const intl = useIntl()
 
 	return (
@@ -608,81 +605,6 @@ function SourceInstall() {
 						}}
 					/>
 				</p>
-			</div>
-		</section>
-	)
-}
-
-type System = "unix" | "windows"
-
-/** The site that serves this page also serves the install scripts. */
-const siteUrl = () => new URL(".", location.href).href
-
-const COMMANDS: Record<System, { install: string; update: string }> = {
-	unix: {
-		install: `curl -fsSL ${siteUrl()}install.sh | bash`,
-		update: `curl -fsSL ${siteUrl()}install.sh | bash -s update`,
-	},
-	windows: {
-		install: `irm ${siteUrl()}install.ps1 | iex`,
-		update: `& ([scriptblock]::Create((irm ${siteUrl()}install.ps1))) update`,
-	},
-}
-
-function ScriptInstall() {
-	const intl = useIntl()
-	const [system, setSystem] = useState<System>(() =>
-		navigator.userAgent.includes("Windows") ? "windows" : "unix",
-	)
-	const { install, update } = COMMANDS[system]
-
-	return (
-		<section id="install" className="install" aria-labelledby="install-heading">
-			<div className="install-intro" data-reveal>
-				<h2 id="install-heading">
-					<FormattedMessage id="landing.installTitle" />
-				</h2>
-				<p>
-					<FormattedMessage id="landing.installLead" />
-				</p>
-				<div className="install-systems">
-					<button
-						type="button"
-						aria-pressed={system === "unix"}
-						onClick={() => setSystem("unix")}
-					>
-						<FormattedMessage id="landing.unix" />
-					</button>
-					<button
-						type="button"
-						aria-pressed={system === "windows"}
-						onClick={() => setSystem("windows")}
-					>
-						Windows
-					</button>
-				</div>
-			</div>
-			<div className="install-steps" data-reveal>
-				<Command
-					label={intl.formatMessage({
-						id:
-							system === "unix" ? "landing.inTerminal" : "landing.inPowerShell",
-					})}
-					command={install}
-				/>
-				<p>
-					<FormattedMessage
-						id="landing.installSteps"
-						values={{
-							code: (chunks) => <code>{chunks}</code>,
-							b: (chunks) => <b>{chunks}</b>,
-						}}
-					/>
-				</p>
-				<Command
-					label={intl.formatMessage({ id: "landing.updateNow" })}
-					command={update}
-				/>
 			</div>
 		</section>
 	)

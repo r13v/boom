@@ -76,11 +76,8 @@
 			.stepper button { width: 28px; height: 28px; padding: 0; justify-content: center; border: 0; border-radius: 0; }
 			#minutes { width: 40px; height: 28px; border: 0; border-left: 1px solid var(--border); border-right: 1px solid var(--border); text-align: center; font: inherit; font-weight: 600; background: var(--surface); color: var(--text); -moz-appearance: textfield; }
 			#minutes::-webkit-inner-spin-button { appearance: none; }
-			.update { display: grid; gap: 8px; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
-			.update[hidden] { display: none; }
 			.incognito[hidden] { display: none; }
 			.incognito button { width: auto; height: 28px; flex: none; }
-			.update p { margin: 0; }
 			.load { display: grid; gap: 6px; justify-content: stretch; color: var(--text); font-size: 12px; }
 			.load[hidden] { display: none; }
 			.load p { margin: 0; }
@@ -117,7 +114,6 @@
 			<span id="state" class="state"></span>
 		</header>
 		<main>
-			<div id="update" class="update" hidden></div>
 			<p id="status"></p>
 			<div id="load" class="setting load" hidden>
 				<p id="load-text"></p>

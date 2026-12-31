@@ -668,15 +668,7 @@ export const en = {
 		"boom sends nothing over the network and masks passwords.",
 	"landing.tile.privateElement": "0 requests",
 
-	"landing.installTitle": "Install in one command",
-	"landing.installLead":
-		"Without administrator rights. boom updates itself every hour and restarts when no tab records.",
-	"landing.unix": "macOS and Linux",
 	"landing.inTerminal": "In Terminal",
-	"landing.inPowerShell": "In PowerShell",
-	"landing.installSteps":
-		"Then, once, in <code>chrome://extensions</code>: turn on Developer mode and keep it on, drag the <b>extension</b> folder that the command opened onto the page, and pin boom.",
-	"landing.updateNow": "To update now",
 	"landing.sourceTitle": "Build it in one command",
 	"landing.sourceLead":
 		"boom is not in the Chrome Web Store yet. The command needs Git and mise.",
@@ -743,10 +735,6 @@ export const en = {
 		"The buffer is full: the oldest events went away before the window ended.",
 	"popup.load.full":
 		"Always record {host} in full (applies when the tab is armed again)",
-	"popup.updateReady": "boom {version} is ready.",
-	"popup.updateReadyArmed":
-		"boom {version} is ready. Restarting stops the recording of this tab.",
-	"popup.restart": "Restart boom to update",
 	"popup.openReport": "Open a report",
 	"popup.openExtension": "Open the extension {id}…",
 	"popup.copyDraft": "Copy bug draft",

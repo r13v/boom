@@ -986,28 +986,6 @@
 	text-wrap: pretty;
 }
 
-.install-systems {
-	display: inline-flex;
-	gap: 2px;
-	padding: 3px;
-	border: 1px solid var(--l-line);
-	border-radius: 999px;
-	background: rgb(255 255 255 / 4%);
-}
-
-.install-systems button {
-	padding: 6px 14px;
-	border-radius: 999px;
-	color: var(--l-muted);
-	font-size: var(--step-small);
-	font-weight: 500;
-}
-
-.install-systems button[aria-pressed="true"] {
-	background: var(--l-ink);
-	color: var(--l-ground);
-}
-
 .install-steps {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);

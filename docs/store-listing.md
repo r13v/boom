@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-What the developer console of the Chrome Web Store holds for boom, item `pnmdefhhdjmgaakgiaacbjkgbpbgbeii`. The console is the copy; this file is the owner. The package is the output of `npm run zip` (`.output/boom-<version>-chrome.zip`), built without `BOOM_UPDATES_URL`: the store updates the extension. The store refuses a version that it already has, so raise `version` in `package.json` before each upload. The pictures are in `docs/store`; `e2e/store-shots.spec.ts` retakes them.
+What the developer console of the Chrome Web Store holds for boom, item `pnmdefhhdjmgaakgiaacbjkgbpbgbeii`. The console is the copy; this file is the owner. The package is the output of `npm run zip` (`.output/boom-<version>-chrome.zip`), built with `BOOM_UPDATES_URL=https://r13v.github.io/boom/`, so the popup links to the site that opens a report. The store refuses a version that it already has, so raise `version` in `package.json` before each upload. The pictures are in `docs/store`; `e2e/store-shots.spec.ts` retakes them.
 
 ## Store listing
 
@@ -56,7 +56,7 @@ Permission justifications:
 - `downloads`: `boom saves the report file to the user's computer.`
 - `storage`: `Settings of the user and the plugin files that the user installed.`
 - `unlimitedStorage`: `The record of the last minutes (DOM replay, request bodies, screenshots, video segments) lives in the origin private file system of the extension and can pass the default quota.`
-- `alarms`: `Periodic refresh of the plugin files that the user linked, and a periodic check whether an unpacked install has a newer build on disk.`
+- `alarms`: `Periodic refresh of the plugin files that the user linked.`
 - Host permission `<all_urls>`: `The user can link a plugin file by URL on any host, including a private one (a company source code server). boom requests that file with the user's cookies for that host. boom has no content scripts and does not read or change pages through this permission; recording goes only through the debugger on tabs that the user arms.`
 
 Testing instructions, which also say where the file of a plugin runs, because the console has no question about remote code:

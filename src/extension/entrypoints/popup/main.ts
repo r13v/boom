@@ -52,7 +52,6 @@ const status = document.querySelector<HTMLElement>("#status")
 const stateBadge = document.querySelector<HTMLElement>("#state")
 const actions = document.querySelector<HTMLElement>("#actions")
 const minutesInput = document.querySelector<HTMLInputElement>("#minutes")
-const updateBox = document.querySelector<HTMLElement>("#update")
 const about = document.querySelector<HTMLElement>("#about")
 const mockFile = document.querySelector<HTMLInputElement>("#mock-file")
 const mockSummary = document.querySelector<HTMLElement>("#mock-summary")
@@ -463,7 +462,6 @@ function render(state: TabState) {
 	const moreOptions = document.querySelector<HTMLElement>(".more-options")
 	if (moreOptions) moreOptions.hidden = state.armed
 	renderLoad(state)
-	renderUpdate(state)
 }
 
 const LOAD_TEXTS = {
@@ -497,29 +495,6 @@ async function setFullRecording(host: string, on: boolean) {
 	if (on) hosts.add(host)
 	else hosts.delete(host)
 	await browser.storage.local.set({ [FULL_RECORDING_HOSTS_KEY]: [...hosts] })
-}
-
-/** A newer build waits in the extension folder: boom starts it on its own once nothing records, or now on a click. */
-function renderUpdate(state: TabState) {
-	if (!updateBox) return
-
-	updateBox.hidden = !state.updateReady
-	if (!state.updateReady) return
-	const text = document.createElement("p")
-	text.textContent = say(
-		state.armed ? "popup.updateReadyArmed" : "popup.updateReady",
-		{ version: state.updateReady },
-	)
-	const button = document.createElement("button")
-	button.className = "primary"
-	button.textContent = say("popup.restart")
-	button.addEventListener("click", () => {
-		browser.runtime
-			.sendMessage({ type: "apply-update", tabId: tab?.id ?? -1 })
-			.catch(() => {})
-		window.close()
-	})
-	updateBox.replaceChildren(text, button)
 }
 
 /** chrome://extensions with the card of the extension, where QA changes its site and incognito access. */
@@ -559,13 +534,5 @@ function copyDraftButton(report: NonNullable<TabState["lastReport"]>) {
 	return button
 }
 
-// The state does not wait for the read of the extension folder: a sleeping service worker already delays it.
-const updateCheck: Promise<TabState> = browser.runtime.sendMessage({
-	type: "check-update",
-	tabId: tab?.id ?? -1,
-})
 await send("state")
 document.body.classList.remove("pending")
-const { updateReady } = await updateCheck
-lastState = { ...lastState, updateReady }
-renderUpdate(lastState)

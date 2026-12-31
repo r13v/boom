@@ -52,14 +52,11 @@ import {
 	deleteVideoSegments,
 } from "../report/report-store.ts"
 import { openEditor, saveReport } from "../report/save-report.ts"
-import { pendingUpdate } from "../update.ts"
 
 const RECORDER_PATH = "/recorder.js"
-const UPDATE_ALARM = "check-update"
 /** A paused tab tries to attach again soon after the pause, then every few seconds. */
 const FIRST_RESUME_MS = 500
 const RESUME_EVERY_MS = 2000
-const UPDATE_CHECK_MINUTES = 15
 const PLUGINS_ALARM = "refresh-plugins"
 /** How often boom reads the linked plugins again, besides the start of the browser. */
 const PLUGINS_REFRESH_MINUTES = 180
@@ -146,7 +143,6 @@ export default defineBackground(() => {
 		}
 	}
 
-	let updateReady: string | undefined
 	const resumeTimers = new Map<
 		number,
 		ReturnType<typeof setInterval> | ReturnType<typeof setTimeout>
@@ -236,7 +232,6 @@ export default defineBackground(() => {
 			recording: capture?.recording ?? false,
 			...(videoTabs.has(tabId) && { video: true }),
 			...(capture?.mock && { mockedFrom: capture.mock.source }),
-			...(updateReady && { updateReady }),
 			...(costly && {
 				load: {
 					level: load.level,
@@ -249,15 +244,6 @@ export default defineBackground(() => {
 		}
 	}
 
-	/**
-	 * An updater outside boom may put a new build into the folder of an unpacked extension; boom restarts on it only while nothing
-	 * records, because a restart drops the dashcam buffer. Otherwise the popup offers the restart.
-	 */
-	async function checkUpdate(restartWhenIdle: boolean) {
-		updateReady = await pendingUpdate()
-		const idle = captures.size === 0 && closedCaptures.size === 0
-		if (updateReady && idle && restartWhenIdle) browser.runtime.reload()
-	}
 	const update = (tabId: number, patch: Partial<TabState>) =>
 		states.set(tabId, { ...stateOf(tabId), ...patch })
 
@@ -551,13 +537,7 @@ export default defineBackground(() => {
 
 	async function handle(request: BackgroundRequest) {
 		const { tabId } = request
-		if (request.type !== "state" && request.type !== "check-update")
-			log(request.type, tabId)
-		if (request.type === "apply-update") {
-			browser.runtime.reload()
-			return stateOf(tabId)
-		}
-		if (request.type === "check-update") await checkUpdate(false)
+		if (request.type !== "state") log(request.type, tabId)
 		if (request.type === "arm")
 			await armGroup(
 				tabId,
@@ -699,7 +679,6 @@ export default defineBackground(() => {
 				error: errorText(error),
 			}),
 		)
-	browser.alarms.create(UPDATE_ALARM, { periodInMinutes: UPDATE_CHECK_MINUTES })
 	// `create` starts the period again, and the worker starts more often than the period ends.
 	void browser.alarms.get(PLUGINS_ALARM).then((alarm) => {
 		if (!alarm)
@@ -708,7 +687,6 @@ export default defineBackground(() => {
 			})
 	})
 	browser.alarms.onAlarm.addListener((alarm) => {
-		if (alarm.name === UPDATE_ALARM) checkUpdate(true).catch(() => {})
 		if (alarm.name === PLUGINS_ALARM) refreshPluginsQuietly()
 	})
 	browser.runtime.onStartup.addListener(refreshPluginsQuietly)

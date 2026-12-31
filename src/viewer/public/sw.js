@@ -6,7 +6,7 @@ const SCOPE = new URL(self.registration.scope)
 const CACHE = `boom-viewer ${SCOPE.pathname}`
 const PAGE = SCOPE.href
 
-/** The viewer page itself; other pages of the site (latest.json, the build zip, the install scripts) are not cached. */
+/** The viewer page itself; other pages of the site are not cached. */
 const isViewerPage = (url) =>
 	url.origin === SCOPE.origin &&
 	(url.pathname === SCOPE.pathname ||
