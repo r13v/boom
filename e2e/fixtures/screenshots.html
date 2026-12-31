@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Screenshots fixture</title>
+		<style>
+			body { margin: 0; font: 16px sans-serif; }
+			main { height: 3000px; background: linear-gradient(#e0f2fe, #7c3aed); }
+		</style>
+	</head>
+	<body>
+		<main>
+			<button id="pay" type="button">Pay</button>
+			<p id="out"></p>
+		</main>
+		<script>
+			document.getElementById("pay").addEventListener("click", async () => {
+				// Two failures in a row: the second falls into the pause between automatic screenshots.
+				await fetch("/api/fail")
+				await fetch("/api/fail")
+				document.getElementById("out").textContent = "failed"
+			})
+		</script>
+	</body>
+</html>

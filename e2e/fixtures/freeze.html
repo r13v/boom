@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Freeze fixture</title>
+	</head>
+	<body>
+		<button id="find" type="button">Find</button>
+		<ul id="list"></ul>
+		<script>
+			function renderList() {
+				const until = performance.now() + 1000
+				while (performance.now() < until) {}
+				document.getElementById("list").innerHTML = "<li>done</li>"
+			}
+			document.getElementById("find").addEventListener("click", renderList)
+		</script>
+	</body>
+</html>

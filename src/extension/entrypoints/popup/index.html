@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>boom</title>
+		<style>
+			:root {
+				color-scheme: light dark;
+				--surface: #fff;
+				--surface-2: #f7f7f9;
+				--hover: #f1f0f5;
+				--border: #e3e3e8;
+				--text: #18181b;
+				--muted: #71717a;
+				--accent: #6d28d9;
+				--accent-hover: #5b21b6;
+				--on-accent: #fff;
+				--record: #e5484d;
+				--error: #d92d20;
+				font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+				-webkit-font-smoothing: antialiased;
+			}
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--surface: #1a1a1d;
+					--surface-2: #202024;
+					--hover: #26262b;
+					--border: #2e2e34;
+					--text: #f4f4f5;
+					--muted: #a1a1aa;
+					--accent: #a78bfa;
+					--accent-hover: #c4b5fd;
+					--on-accent: #160f29;
+					--error: #f97066;
+				}
+			}
+			* { box-sizing: border-box; }
+			/* Chrome gives extension pages body { font-size: 75% }; the popup keeps the 13px of :root. */
+			body { font: inherit; margin: 0; width: 300px; background: var(--surface); color: var(--text); }
+			header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+			header strong { font-size: 14px; flex: 1; }
+			.state { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+			.state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+			.state.armed, .state.recording { color: var(--record); border-color: transparent; background: color-mix(in srgb, var(--record) 12%, transparent); }
+			.state.recording::before { animation: pulse 1.2s infinite; }
+			@keyframes pulse { 50% { opacity: 0.3; } }
+			main { padding: 12px 14px 14px; display: grid; gap: 10px; }
+			#status { margin: 0; color: var(--muted); }
+			#status.error { color: var(--error); }
+			#status.paused { color: var(--text); padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, #f79009 14%, transparent); }
+			#actions { display: grid; gap: 6px; }
+			button { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-weight: 500; cursor: pointer; text-align: left; }
+			button:hover:not(:disabled) { background: var(--hover); }
+			button:disabled { opacity: 0.55; cursor: default; }
+			button.primary { height: 40px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+			button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+			button .label { flex: 1; display: grid; }
+			button .hint { color: var(--muted); font-size: 11px; font-weight: 400; line-height: 1.3; }
+			button.primary .hint { color: color-mix(in srgb, var(--on-accent) 80%, transparent); }
+			button.with-hint { height: auto; min-height: 40px; padding: 7px 12px; }
+			.secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+			.secondary button { justify-content: center; text-align: center; height: 32px; padding: 0 8px; font-size: 12px; }
+			.secondary button .label { flex: none; }
+			button.link { height: auto; padding: 4px 0; border: 0; background: none; color: var(--muted); font-weight: 400; justify-content: center; }
+			button.link:hover:not(:disabled) { background: none; color: var(--text); text-decoration: underline; }
+			.minutes { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+			.more-options { border-top: 1px solid var(--border); padding-top: 10px; color: var(--muted); }
+			.more-options summary { cursor: pointer; }
+			.more-options[open] summary { margin-bottom: 10px; }
+			.option { display: grid; gap: 6px; padding-bottom: 10px; }
+			.option + .option { padding-top: 10px; border-top: 1px solid var(--border); }
+			kbd { font: 11px ui-monospace, Menlo, monospace; padding: 1px 5px; border-radius: 4px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); opacity: 0.85; }
+			:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+			.setting { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--muted); }
+			.stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+			.stepper button { width: 28px; height: 28px; padding: 0; justify-content: center; border: 0; border-radius: 0; }
+			#minutes { width: 40px; height: 28px; border: 0; border-left: 1px solid var(--border); border-right: 1px solid var(--border); text-align: center; font: inherit; font-weight: 600; background: var(--surface); color: var(--text); -moz-appearance: textfield; }
+			#minutes::-webkit-inner-spin-button { appearance: none; }
+			.update { display: grid; gap: 8px; padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+			.update[hidden] { display: none; }
+			.incognito[hidden] { display: none; }
+			.incognito button { width: auto; height: 28px; flex: none; }
+			.update p { margin: 0; }
+			.load { display: grid; gap: 6px; justify-content: stretch; color: var(--text); font-size: 12px; }
+			.load[hidden] { display: none; }
+			.load p { margin: 0; }
+			.mock { display: grid; gap: 6px; justify-content: stretch; }
+			.mock[hidden] { display: none; }
+			.mock-title { color: var(--text); font-weight: 600; }
+			.mock-hint { font-size: 12px; line-height: 1.4; }
+			.file-button { display: flex; align-items: center; height: 34px; padding: 0 12px; border: 1px dashed var(--border); border-radius: 8px; color: var(--text); font-weight: 500; cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+			.file-button:hover { background: var(--hover); }
+			.file-button:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+			.file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+			#mock-summary { margin: 0; font-size: 12px; }
+			#mock-summary.error { color: var(--error); }
+			#mock-summary:empty { display: none; }
+			.debug { display: grid; gap: 6px; }
+			.debug label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+			.debug input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+			#export-debug[hidden] { display: none; }
+			footer { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; }
+			.locale-switch { display: inline-flex; margin: 0; padding: 2px; min-width: 0; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); }
+			.locale-switch button { width: auto; height: 20px; min-width: 28px; padding: 0 7px; justify-content: center; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; }
+			.locale-switch button:hover:not(:disabled) { background: transparent; color: var(--text); }
+			.locale-switch button[aria-pressed="true"], .locale-switch button[aria-pressed="true"]:hover:not(:disabled) { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(16 24 40 / 12%); cursor: default; }
+			footer .locale-switch { margin-left: auto; }
+			footer a { color: inherit; }
+			/* Until the state of the tab arrives, the popup holds the hidden layout of an idle tab, so it does not grow. */
+			.pending #state, .pending #status, .pending #actions { visibility: hidden; }
+		</style>
+	</head>
+	<body class="pending">
+		<header>
+			<img src="/icon.svg" width="22" height="22" alt="" />
+			<strong>boom</strong>
+			<span id="state" class="state"></span>
+		</header>
+		<main>
+			<div id="update" class="update" hidden></div>
+			<p id="status"></p>
+			<div id="load" class="setting load" hidden>
+				<p id="load-text"></p>
+				<label for="load-full"><input id="load-full" type="checkbox" /> <span id="load-full-text">Always record this site in full</span></label>
+			</div>
+			<div id="actions"></div>
+			<div class="setting">
+				<label for="minutes" data-i18n="popup.keepLast">Keep last</label>
+				<span class="minutes">
+					<span class="stepper">
+						<button type="button" id="less" aria-label="Fewer minutes" data-i18n-label="popup.fewerMinutes">−</button>
+						<input id="minutes" type="number" min="1" max="60" />
+						<button type="button" id="more" aria-label="More minutes" data-i18n-label="popup.moreMinutes">+</button>
+					</span>
+					<span data-i18n="popup.min">min</span>
+				</span>
+			</div>
+			<div id="incognito" class="setting incognito" hidden>
+				<span data-i18n="popup.incognitoOff">boom cannot record incognito windows</span>
+				<button type="button" id="allow-incognito" data-i18n="popup.incognitoAllow">Allow…</button>
+			</div>
+			<details class="more-options">
+				<summary data-i18n="popup.moreOptions">More options</summary>
+				<div id="mock" class="option mock">
+					<span class="mock-title" data-i18n="popup.mockTitle">Replay answers from a report</span>
+					<span class="mock-hint" data-i18n="popup.mockHint">Arm the tab with the backend answers of a report, to check a frontend fix against them.</span>
+					<label class="file-button">
+						<span id="mock-name" data-i18n="popup.chooseReport">Choose a report file…</span>
+						<input id="mock-file" type="file" accept=".zip" />
+					</label>
+					<p id="mock-summary"></p>
+				</div>
+				<div class="option debug">
+					<span data-i18n="plugins.title">Plugins</span>
+					<span class="mock-hint" data-i18n="plugins.menuHint">Add a plugin file that teaches boom about your product</span>
+					<button type="button" id="open-plugins" data-i18n="popup.openPlugins">Manage plugins…</button>
+				</div>
+				<div class="option debug">
+					<label for="debug-log"><span data-i18n="popup.debugLog">Debug log</span><input id="debug-log" type="checkbox" /></label>
+					<span class="mock-hint" data-i18n="popup.debugHint">A file that describes what boom did, to report a problem of boom itself. No page data.</span>
+					<button type="button" id="export-debug" data-i18n="popup.debugExport" hidden>Export debug log</button>
+				</div>
+			</details>
+			<footer id="about"></footer>
+		</main>
+		<script type="module" src="./main.ts"></script>
+	</body>
+</html>

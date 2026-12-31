@@ -1,0 +1,56 @@
+{
+	"name": "boom",
+	"version": "0.1.0",
+	"license": "MIT",
+	"repository": "github:r13v/boom",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=26 <27"
+	},
+	"scripts": {
+		"dev": "wxt",
+		"build": "vite build && vite build --config vite.frame.config.ts && wxt build",
+		"typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+		"test": "vitest run",
+		"test:e2e": "playwright test",
+		"check": "biome check .",
+		"check:fix": "biome check --write .",
+		"knip": "knip",
+		"verify": "npm run typecheck && npm run test && npm run check && npm run knip && npm run build",
+		"prepare": "wxt prepare",
+		"dev:viewer": "vite"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.15",
+		"@playwright/test": "1.64.1",
+		"@reduxjs/toolkit": "2.13.0",
+		"@tanstack/query-core": "5.90.20",
+		"@tanstack/react-query": "5.90.21",
+		"@types/node": "26.6.5",
+		"@types/react": "19.3.0",
+		"@types/react-dom": "19.3.0",
+		"@vitejs/plugin-react": "6.1.1",
+		"@zip.js/zip.js": "2.23.0",
+		"knip": "6.41.0",
+		"mobx": "6.12.3",
+		"redux": "4.0.4",
+		"typescript": "7.0.2",
+		"vite": "8.3.4",
+		"vitest": "5.0.5",
+		"wxt": "0.21.4",
+		"zustand": "5.0.15"
+	},
+	"allowScripts": {
+		"esbuild": true
+	},
+	"dependencies": {
+		"@heroicons/react": "2.2.0",
+		"@rrweb/types": "2.1.7",
+		"minisearch": "7.2.0",
+		"react": "19.3.0",
+		"react-dom": "19.3.0",
+		"react-intl": "12.1.4",
+		"rrweb": "2.1.7"
+	}
+}

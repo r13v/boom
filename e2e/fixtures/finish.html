@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Finish fixture</title>
+	</head>
+	<body>
+		<!-- Markup of a real booking form: a visible label and an aria-label that repeats the placeholder. -->
+		<div class="zenforminput-inner">
+			<label class="zenforminput-title-wrapper" for="goog_1"><p class="zenforminput-title">Tel.</p></label>
+			<div class="zenforminput-control"><input id="goog_1" name="phone" placeholder="+71234567890" type="tel" aria-label="+71234567890" /></div>
+		</div>
+		<div class="field"><div class="title">Promo code*</div><input name="promo" placeholder="SALE10" /></div>
+		<!-- Markup of a real search result card: the gallery is a role=button with photos only. -->
+		<a data-testid="hotel-card-gallery-link" href="#card"><div class="Gallery_root" role="button"><img alt="Grejs Gorizont Hotel" src="pattern.svg" /></div></a>
+		<button id="finish" type="button">Complete Booking</button>
+		<script>
+			// The booking page posts the order, then redirects to the status page, as /orders/reserve/ does.
+			document.getElementById("finish").addEventListener("click", () => {
+				const request = new XMLHttpRequest()
+				request.open("POST", "/api/echo?q=finish")
+				request.onload = () => setTimeout(() => (location.href = "/redux.html"), 1700)
+				request.send(JSON.stringify({ charge_amount: 1000 }))
+			})
+		</script>
+	</body>
+</html>

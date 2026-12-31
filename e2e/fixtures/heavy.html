@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Heavy page fixture</title>
+	</head>
+	<body>
+		<button id="ping" type="button">Ping</button>
+		<div id="rows"></div>
+		<script>
+			// A long result list: hundreds of thousands of nodes, as a SERP with every card expanded.
+			const rows = document.getElementById("rows")
+			const fragment = document.createDocumentFragment()
+			for (let index = 0; index < 400000; index++) {
+				const cell = document.createElement("span")
+				cell.textContent = String(index % 10)
+				fragment.append(cell)
+			}
+			rows.append(fragment)
+			document.getElementById("ping").addEventListener("click", () => {
+				console.error("ping failed")
+				fetch("/api/echo?q=ping")
+			})
+		</script>
+	</body>
+</html>

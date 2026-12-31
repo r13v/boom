@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Hotel page fixture</title>
+		<script>
+			// The hotel page asks for rates as soon as it starts, before its first paint.
+			fetch("/api/echo?q=rates-early").then((response) => response.text())
+		</script>
+	</head>
+	<body>
+		<h1>Grejs Gorizont Hotel</h1>
+		<button id="book" type="button">Reserve</button>
+		<script>
+			document.getElementById("book").addEventListener("click", () => {
+				fetch("/api/echo?q=prebook").then((response) => response.text())
+			})
+		</script>
+	</body>
+</html>

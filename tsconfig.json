@@ -1,0 +1,8 @@
+{
+	"extends": "./.wxt/tsconfig.json",
+	"compilerOptions": {
+		"types": ["vite/client"],
+		"jsx": "react-jsx"
+	},
+	"include": ["src", "boom.plugins.ts", ".wxt/wxt.d.ts"]
+}

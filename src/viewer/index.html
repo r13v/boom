@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- The replayed page must not fetch anything from the stand: only the viewer's own files load from its site (its code, the pictures of the start page, the demo report). blob: shows comment files of the opened report. The frames are the pages of the runtime plugins, which have a CSP of their own. -->
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; media-src data: blob:; worker-src 'self'; connect-src 'self'; frame-src 'self'"
+		/>
+		<title>boom: the bug is already recorded</title>
+		<link rel="icon" type="image/svg+xml" href="../public/icon.svg" />
+	</head>
+	<body>
+		<div id="app"></div>
+		<script type="module" src="./main.tsx"></script>
+	</body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Grow fixture</title>
+	</head>
+	<body>
+		<button id="grow" type="button">Load more</button>
+		<div id="rows"></div>
+		<script>
+			document.getElementById("grow").addEventListener("click", () => {
+				const rows = document.getElementById("rows")
+				for (let index = 0; index < 10000; index++) rows.append(document.createElement("span"))
+			})
+		</script>
+	</body>
+</html>

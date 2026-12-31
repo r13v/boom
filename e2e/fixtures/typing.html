@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Typing fixture</title>
+	</head>
+	<body>
+		<input id="email" name="email" />
+		<input id="name" name="firstName" />
+		<input id="password" type="password" />
+		<button id="other" type="button">Other</button>
+		<script>
+			// A booking form formats what the guest types: the script sets the value, and Chrome then fires no change
+			// event when the field loses focus.
+			const email = document.getElementById("email")
+			email.addEventListener("input", () => {
+				email.value = email.value.toLowerCase()
+			})
+		</script>
+	</body>
+</html>

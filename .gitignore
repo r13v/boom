@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+dist/
+.output/
+.wxt/
+playwright-report/
+test-results/
+.claude/
+.data/
+/public/
+/.push-guard.json

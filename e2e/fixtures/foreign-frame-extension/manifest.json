@@ -1,0 +1,16 @@
+{
+	"manifest_version": 3,
+	"name": "Foreign frame",
+	"description": "Puts a frame of its own into every page, as the inline menu of a password manager does.",
+	"version": "1.0",
+	"content_scripts": [
+		{
+			"matches": ["<all_urls>"],
+			"js": ["inject.js"],
+			"run_at": "document_idle"
+		}
+	],
+	"web_accessible_resources": [
+		{ "resources": ["menu.html"], "matches": ["<all_urls>"] }
+	]
+}

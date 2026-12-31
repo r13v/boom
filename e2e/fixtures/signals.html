@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Signals fixture</title>
+	</head>
+	<body>
+		<button id="dead" type="button">Does nothing</button>
+		<button id="slow" type="button">Slow</button>
+		<button id="graphql" type="button">Search trains</button>
+		<p id="out"></p>
+		<script>
+			document.getElementById("slow").addEventListener("click", () => {
+				fetch("/api/slow").then(() => (document.getElementById("out").textContent = "slow done"))
+			})
+			document.getElementById("graphql").addEventListener("click", () => {
+				fetch("/graphql-error", {
+					method: "POST",
+					headers: { "content-type": "application/json" },
+					body: JSON.stringify({ operationName: "SearchQuery", query: "{ trains }" }),
+				}).then(() => (document.getElementById("out").textContent = "searched"))
+			})
+		</script>
+	</body>
+</html>

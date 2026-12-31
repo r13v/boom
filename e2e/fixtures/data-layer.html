@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>dataLayer fixture</title>
+		<script>
+			window.dataLayer = window.dataLayer || []
+			dataLayer.push({ event: "shop.page", page_type: "serp" })
+			// What gtm.js does when it loads: it keeps the previous push and puts its own function on the array.
+			const previousPush = dataLayer.push
+			dataLayer.push = function gtmPush() {
+				return previousPush.apply(dataLayer, arguments)
+			}
+		</script>
+	</head>
+	<body>
+		<button
+			type="button"
+			onclick="dataLayer.push({ event: 'shop.click', 'shop.click.target': 'book' })"
+		>
+			Book
+		</button>
+	</body>
+</html>

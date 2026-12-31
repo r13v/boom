@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Sentry fixture</title>
+	</head>
+	<body>
+		<button id="book" type="button">Book</button>
+		<script>
+			// The host of the Sentry server; a test of a plugin that knows a Sentry passes its host.
+			const sentry = new URLSearchParams(location.search).get("sentry") ?? "sentry.shop.test"
+			// A stub of the Sentry browser SDK: an uncaught error goes to the tunnel of the app as an envelope.
+			window.addEventListener("error", (error) => {
+				const envelope = [
+					JSON.stringify({
+						event_id: "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+						sent_at: new Date().toISOString(),
+						dsn: `https://public@${sentry}/42`,
+					}),
+					JSON.stringify({ type: "event" }),
+					JSON.stringify({
+						exception: { values: [{ type: "TypeError", value: error.error.message }] },
+						environment: "stand",
+					}),
+				].join("\n")
+				fetch("/sentry-tunnel", { method: "POST", body: envelope })
+			})
+			document.getElementById("book").addEventListener("click", () => {
+				throw new TypeError("rates is undefined")
+			})
+		</script>
+	</body>
+</html>

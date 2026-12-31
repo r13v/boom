@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Checkout fixture</title>
+	</head>
+	<body>
+		<!-- Some apps mark controls with data-test-id, others with data-testid. -->
+		<label for="email">Email</label>
+		<input id="email" data-test-id="email" type="email" />
+		<label><input id="agree" type="checkbox" /> I agree</label>
+		<label for="currency">Currency</label>
+		<select id="currency">
+			<option>RUB</option>
+			<option>EUR</option>
+		</select>
+		<button type="button" data-testid="pay">Pay</button>
+		<p id="result"></p>
+		<script>
+			document.querySelector("[data-testid=pay]").addEventListener("click", () => {
+				fetch("/api/fail").then((response) => {
+					document.getElementById("result").textContent = String(response.status)
+				})
+			})
+		</script>
+	</body>
+</html>

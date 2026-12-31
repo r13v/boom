@@ -1,0 +1,139 @@
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	font:
+		16px / 1.5 system-ui,
+		sans-serif;
+	color: #1f2a24;
+	background: #f6f4ee;
+}
+header {
+	display: flex;
+	align-items: center;
+	gap: 32px;
+	padding: 16px 40px;
+	background: #1f2a24;
+}
+.logo {
+	color: #f6f4ee;
+	font-size: 24px;
+	font-weight: 700;
+	text-decoration: none;
+}
+#search {
+	display: flex;
+	flex: 1;
+	gap: 8px;
+	max-width: 480px;
+}
+input {
+	flex: 1;
+	min-width: 0;
+	padding: 8px 12px;
+	border: 1px solid #b9c2b6;
+	border-radius: 6px;
+	font: inherit;
+}
+button {
+	padding: 8px 16px;
+	border: 0;
+	border-radius: 6px;
+	font: inherit;
+	color: #fff;
+	background: #2f6b4a;
+	cursor: pointer;
+}
+button:disabled {
+	background: #8a9a90;
+	cursor: progress;
+}
+main {
+	display: grid;
+	grid-template-columns: 1fr 320px;
+	gap: 40px;
+	padding: 32px 40px;
+}
+h1,
+h2 {
+	margin: 0 0 16px;
+}
+ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.catalog {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 20px;
+}
+.catalog li {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px;
+	border-radius: 10px;
+	background: #fff;
+}
+.catalog img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	border-radius: 6px;
+}
+.catalog p {
+	margin: 0;
+	color: #5a665f;
+	font-size: 14px;
+}
+.price {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: auto;
+	font-weight: 700;
+}
+aside {
+	align-self: start;
+	padding: 20px;
+	border-radius: 10px;
+	background: #fff;
+}
+.cart li {
+	display: flex;
+	justify-content: space-between;
+	padding: 6px 0;
+	border-bottom: 1px solid #e6e3da;
+}
+.cart:empty::after {
+	content: "The cart is empty";
+	color: #5a665f;
+}
+.total {
+	display: flex;
+	justify-content: space-between;
+	font-size: 18px;
+}
+#promo {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 8px;
+}
+#promo label {
+	grid-column: 1 / -1;
+	font-size: 14px;
+	color: #5a665f;
+}
+.discount {
+	color: #2f6b4a;
+}
+@media (max-width: 760px) {
+	main {
+		grid-template-columns: 1fr;
+		padding: 20px;
+	}
+	header {
+		padding: 12px 20px;
+	}
+}

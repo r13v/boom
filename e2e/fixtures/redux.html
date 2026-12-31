@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<title>Redux fixture</title>
+		<link rel="stylesheet" href="/style.css" />
+		<script src="/lib/redux.js"></script>
+	</head>
+	<body>
+		<h1>Корзина</h1>
+		<img src="/pattern.svg" alt="pattern" width="40" />
+		<label>Промокод <input id="promo" name="promo" /></label>
+		<button id="apply" type="button">Применить</button>
+		<button id="search" type="button">Найти</button>
+		<p id="count">0</p>
+		<iframe id="pay" src="http://127.0.0.1:4411/frame.html" title="payment" width="300" height="80"></iframe>
+		<script>
+			// Some apps pass the hook result straight to compose.
+			const enhancers = [window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()].filter(Boolean)
+			const store = Redux.createStore((state = { items: 0 }, action) => (action.type === "cart/add" ? { items: state.items + 1 } : state), Redux.compose(...enhancers))
+			store.subscribe(() => (document.getElementById("count").textContent = String(store.getState().items)))
+			document.getElementById("search").addEventListener("click", async () => {
+				store.dispatch({ type: "cart/add" })
+				await fetch("/api/echo?q=" + encodeURIComponent(document.getElementById("promo").value))
+				console.info("search done")
+			})
+			document.getElementById("apply").addEventListener("click", async () => {
+				const response = await fetch("/api/fail", { method: "POST", body: JSON.stringify({ promo: document.getElementById("promo").value }) })
+				if (!response.ok) console.error("Promo failed", response.status)
+			})
+		</script>
+	</body>
+</html>

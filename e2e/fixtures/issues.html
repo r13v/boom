@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Chrome issues fixture</title>
+	</head>
+	<body>
+		<button id="load" type="button">Load account</button>
+		<p id="out"></p>
+		<script>
+			document.getElementById("load").addEventListener("click", async () => {
+				// The SameSite=Strict cookie of a.localhost stays home on a request from another site.
+				await fetch("http://a.localhost:4410/api/session", { credentials: "include" }).catch(() => {})
+				// No Access-Control-Allow-Origin: the page sees only a network error.
+				await fetch("http://a.localhost:4410/api/no-cors").catch(() => {})
+				document.getElementById("out").textContent = "loaded"
+			})
+		</script>
+	</body>
+</html>

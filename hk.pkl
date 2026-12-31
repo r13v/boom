@@ -1,0 +1,28 @@
+amends "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Config.pkl"
+
+hooks {
+  ["pre-commit"] {
+    steps {
+      ["biome"] {
+        glob = List("**/*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc,css,html}")
+        check = "biome check --no-errors-on-unmatched --files-ignore-unknown=true {{files}}"
+      }
+      ["knip"] {
+        check = "knip"
+      }
+      // Biome and Knip do not check TypeScript types.
+      ["typecheck"] {
+        glob = List("**/*.{ts,tsx,mts,cts}")
+        check = "npm run typecheck"
+      }
+    }
+  }
+  ["pre-push"] {
+    steps {
+      // Checks the authors and the words of the history against the local `.push-guard.json`.
+      ["push-guard"] {
+        check = "node push-guard.ts"
+      }
+    }
+  }
+}

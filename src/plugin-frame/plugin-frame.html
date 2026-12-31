@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<!-- The file of a plugin runs here as a string. Nothing else loads, so the plugin has no network. -->
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:"
+		/>
+		<style>
+			:root { color-scheme: light dark; }
+			body { margin: 0; padding: 12px 16px; font: 13px/1.5 system-ui, sans-serif; }
+		</style>
+	</head>
+	<body>
+		<script src="./plugin-frame.js"></script>
+	</body>
+</html>

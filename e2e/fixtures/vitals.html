@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Vitals fixture</title>
+		<style>
+			body { margin: 0; font: 16px sans-serif; }
+			#hero { display: block; width: 400px; height: 300px; }
+		</style>
+	</head>
+	<body>
+		<main id="content">
+			<p>Search results</p>
+			<img id="hero" alt="Hotel" />
+		</main>
+		<script>
+			// A banner pushes the page down without any input: a layout shift.
+			setTimeout(() => {
+				const banner = document.createElement("div")
+				banner.id = "banner"
+				banner.style.height = "200px"
+				banner.textContent = "Sale"
+				document.body.prepend(banner)
+			}, 500)
+			// A late hero image: the largest contentful paint. Chrome skips an image with too few encoded bytes per
+			// pixel (a solid fill), so the picture has many shapes.
+			setTimeout(() => {
+				const shapes = Array.from(
+					{ length: 300 },
+					(_, index) =>
+						`<circle cx="${(index * 37) % 400}" cy="${(index * 53) % 300}" r="${(index % 9) + 3}" fill="hsl(${index * 47},70%,50%)"/>`,
+				).join("")
+				document.getElementById("hero").src =
+					"data:image/svg+xml," +
+					encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">${shapes}</svg>`)
+			}, 800)
+		</script>
+	</body>
+</html>

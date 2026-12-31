@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Inspect fixture</title>
+		<style id="runtime"></style>
+	</head>
+	<body>
+		<input id="name" />
+		<input id="agree" type="checkbox" />
+		<select id="meal">
+			<option>none</option>
+			<option>breakfast</option>
+		</select>
+		<img id="pattern" src="/pattern.svg" alt="pattern" />
+		<p id="styled">styled by insertRule</p>
+		<p id="adopted">styled by an adopted sheet</p>
+		<div id="host"></div>
+		<div id="list" style="height: 100px; overflow: auto">
+			<div style="height: 1000px">long list</div>
+		</div>
+		<iframe id="frame" src="/frame.html" title="payment"></iframe>
+		<script>
+			// CSS-in-JS puts its rules into the CSSOM: the text of the style element stays empty.
+			document.getElementById("runtime").sheet.insertRule("#styled { color: rgb(255, 0, 0) }")
+			const sheet = new CSSStyleSheet()
+			sheet.replaceSync("#adopted { color: rgb(0, 128, 0) }")
+			document.adoptedStyleSheets = [sheet]
+			const shadow = document.getElementById("host").attachShadow({ mode: "open" })
+			shadow.innerHTML = "<span id=inner>inside shadow</span>"
+		</script>
+	</body>
+</html>

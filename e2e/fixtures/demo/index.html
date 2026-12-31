@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Kettle — tea shop</title>
+		<link rel="icon" href="/img/tea.svg?hue=110" />
+		<link rel="stylesheet" href="/shop.css" />
+		<script src="/lib/redux.js"></script>
+	</head>
+	<body>
+		<header>
+			<a class="logo" href="/">Kettle</a>
+			<form id="search">
+				<input id="query" name="query" type="search" placeholder="Search tea" aria-label="Search tea" />
+				<button type="submit">Search</button>
+			</form>
+		</header>
+		<main>
+			<section aria-labelledby="catalog-title">
+				<h1 id="catalog-title">Loose leaf tea</h1>
+				<ul id="catalog" class="catalog"></ul>
+			</section>
+			<aside aria-labelledby="cart-title">
+				<h2 id="cart-title">Cart</h2>
+				<ul id="cart" class="cart"></ul>
+				<p class="total">Total <strong id="total">$0.00</strong></p>
+				<form id="promo">
+					<label for="code">Promo code</label>
+					<input id="code" name="code" autocomplete="off" />
+					<button id="apply" type="submit">Apply</button>
+				</form>
+				<p id="discount" class="discount" hidden></p>
+			</aside>
+		</main>
+		<script src="/shop.js"></script>
+	</body>
+</html>
