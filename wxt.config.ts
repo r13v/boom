@@ -9,13 +9,8 @@ export default defineConfig({
 	publicDir: "src/public",
 	// Explicit imports keep Biome, Knip and tsc independent of generated globals.
 	imports: false,
-	// The editor page renders the report viewer components; the URL of the viewer site comes from the environment of the build.
-	vite: () => ({
-		plugins: [react()],
-		define: {
-			__BOOM_UPDATES_URL__: JSON.stringify(process.env.BOOM_UPDATES_URL ?? ""),
-		},
-	}),
+	// The editor page renders the report viewer components.
+	vite: () => ({ plugins: [react()] }),
 	hooks: {
 		// The page of the plugin frame is one file for the extension and for the site (`vite.frame.config.ts`).
 		"build:publicAssets": (_, assets) => {
@@ -35,8 +30,6 @@ export default defineConfig({
 			sandbox:
 				"sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:",
 		},
-		// CI gives every build a higher version, so the updater and the extension can tell builds apart.
-		...(process.env.BOOM_VERSION && { version: process.env.BOOM_VERSION }),
 		description:
 			"Bug reports for QA: replay, console, network and app state in one report file.",
 		// A linked runtime plugin may live on any host, a private one included.

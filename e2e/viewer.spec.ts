@@ -360,13 +360,13 @@ test("a new build whose bundles did not arrive does not replace the build that w
 	await browser.close()
 })
 
-test("opening another file of the site, such as latest.json, does not replace the viewer that works offline", async () => {
+test("opening another file of the site does not replace the viewer that works offline", async () => {
 	const browser = await chromium.launch()
 	const context = await browser.newContext()
 	const viewer = await context.newPage()
 	await viewer.goto(VIEWER_URL)
 	await viewer.evaluate(() => navigator.serviceWorker.ready)
-	// The service worker script stands in for latest.json and the build zip: a file of the site that is not the viewer.
+	// The service worker script stands in for a file of the site that is not the viewer.
 	await viewer.goto(`${VIEWER_URL}sw.js`)
 	await context.setOffline(true)
 

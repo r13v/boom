@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-What the developer console of the Chrome Web Store holds for boom, item `pnmdefhhdjmgaakgiaacbjkgbpbgbeii`. The console is the copy; this file is the owner. The package is the output of `npm run zip` (`.output/boom-<version>-chrome.zip`), built with `BOOM_UPDATES_URL=https://r13v.github.io/boom/`, so the popup links to the site that opens a report. The store refuses a version that it already has, so raise `version` in `package.json` before each upload. The pictures are in `docs/store`; `e2e/store-shots.spec.ts` retakes them.
+What the developer console of the Chrome Web Store holds for boom, item `pnmdefhhdjmgaakgiaacbjkgbpbgbeii`. The console is the copy; this file is the owner. The package is the output of `npm run zip` (`.output/boom-<version>-chrome.zip`). The store refuses a version that it already has, so raise `version` in `package.json` before each upload. The pictures are in `docs/store`; `e2e/store-shots.spec.ts` retakes them.
 
 ## Store listing
 

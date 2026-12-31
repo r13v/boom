@@ -34,6 +34,8 @@ type Action = {
 	mock?: MockSet
 }
 
+/** The site of boom, which opens a report file. */
+const VIEWER_SITE = "https://r13v.github.io/boom/"
 const DETACH_REASONS: Record<string, MessageId> = {
 	canceled_by_user: "popup.detach.canceled",
 	target_closed: "popup.detach.closed",
@@ -76,13 +78,11 @@ if (about) {
 	const version = document.createElement("span")
 	version.textContent = `boom ${browser.runtime.getManifest().version}`
 	about.append(version)
-	if (__BOOM_UPDATES_URL__) {
-		const link = document.createElement("a")
-		link.href = __BOOM_UPDATES_URL__
-		link.target = "_blank"
-		link.dataset.i18n = "popup.openReport"
-		about.append(link)
-	}
+	const link = document.createElement("a")
+	link.href = VIEWER_SITE
+	link.target = "_blank"
+	link.dataset.i18n = "popup.openReport"
+	about.append(link)
 	about.append(renderLocaleSwitch())
 }
 translatePage()
