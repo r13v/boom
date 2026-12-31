@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-What the developer console of the Chrome Web Store holds for boom. The console is the copy; this file is the owner. The package is the output of `npm run zip` (`.output/boom-<version>-chrome.zip`), built without `BOOM_UPDATES_URL`: the store updates the extension. The store refuses a version that it already has, so raise `version` in `package.json` before each upload. The pictures are in `docs/store`; `e2e/store-shots.spec.ts` retakes them.
+What the developer console of the Chrome Web Store holds for boom, item `pnmdefhhdjmgaakgiaacbjkgbpbgbeii`. The console is the copy; this file is the owner. The package is the output of `npm run zip` (`.output/boom-<version>-chrome.zip`), built without `BOOM_UPDATES_URL`: the store updates the extension. The store refuses a version that it already has, so raise `version` in `package.json` before each upload. The pictures are in `docs/store`; `e2e/store-shots.spec.ts` retakes them.
 
 ## Store listing
 
@@ -8,7 +8,7 @@ What the developer console of the Chrome Web Store holds for boom. The console i
 - Category: Developer Tools. Language: English.
 - Store icon: `src/public/icon/128.png`. Screenshots: `docs/store/1-report.png` to `docs/store/5-start-page.png`. Small promo tile: `docs/store/promo-tile.png`.
 - Homepage: https://r13v.github.io/boom/. Support: https://github.com/r13v/boom/issues. Privacy policy: https://r13v.github.io/boom/privacy.html (`src/viewer/public/privacy.html`).
-- Visibility: public, all regions.
+- Distribution: free, public, all regions; the store publishes a version when its review passes.
 
 Description:
 
@@ -59,10 +59,10 @@ Permission justifications:
 - `alarms`: `Periodic refresh of the plugin files that the user linked, and a periodic check whether an unpacked install has a newer build on disk.`
 - Host permission `<all_urls>`: `The user can link a plugin file by URL on any host, including a private one (a company source code server). boom requests that file with the user's cookies for that host. boom has no content scripts and does not read or change pages through this permission; recording goes only through the debugger on tabs that the user arms.`
 
-Remote code: yes.
+Testing instructions, which also say where the file of a plugin runs, because the console has no question about remote code:
 
 ```text
-A user can add a plugin: a JavaScript file from the user's computer or from a URL that the user enters. boom never loads code of its own from a server; all logic of boom is in the package. The plugin file runs in two isolated places only: (1) a sandboxed extension page (manifest "sandbox", no extension APIs, no network, CSP default-src 'none') that renders the plugin's tab of a report, and (2) the page world of a tab that the user armed, injected through the Debugger API, where it records data of the page into the report. A plugin file never runs in the service worker or in an extension page with extension APIs.
+No account needed. Open any page, click boom and arm the tab (Chrome shows the debugging bar). Use the page, press Alt+Shift+X, save the report file and open it at https://r13v.github.io/boom/. Plugins (Manage plugins…) are JS files that the user adds. They run only in a sandboxed page (manifest sandbox, no extension APIs) and, through the Debugger API, in the page of an armed tab. boom itself loads no remote code.
 ```
 
 Data usage: boom handles these kinds of data in the record of an armed tab and does not transmit them: personally identifiable information, authentication information, personal communications, web history, user activity, website content. All three certifications hold: no sale or transfer to third parties, no use unrelated to the single purpose, no use for creditworthiness or lending.
