@@ -146,7 +146,7 @@ describe("environment", () => {
 		])
 	})
 
-	it("restores settable routing cookies and names the HttpOnly ones instead of leaking session cookies", () => {
+	it("restores settable routing cookies and names the HttpOnly ones instead of leaking session cookies [RPT-11]", () => {
 		const snippet = environmentSnippet(readEnvironment(report))
 
 		expect(snippet).toContain(
@@ -227,7 +227,7 @@ describe("environment snippet for host-only cookies", () => {
 })
 
 describe("bug draft on a stand with ads and analytics", () => {
-	it("puts the first-party failure in the title and only counts third-party noise", () => {
+	it("puts the first-party failure in the title and only counts third-party noise [RPT-10]", () => {
 		const noisy: Report = {
 			...report,
 			events: [
@@ -293,7 +293,7 @@ describe("bug draft start page", () => {
 })
 
 describe("bug draft noise from blocked assets", () => {
-	it("keeps an ORB-blocked first-party image out of the title", () => {
+	it("keeps an ORB-blocked first-party image out of the title [RPT-10]", () => {
 		const blocked: Report = {
 			...report,
 			events: [
@@ -512,7 +512,7 @@ describe("bug draft identifiers", () => {
 })
 
 describe("bug draft without a failure", () => {
-	it("keeps a boom signal out of the title and asks QA to check it", () => {
+	it("keeps a boom signal out of the title and asks QA to check it [RPT-10]", () => {
 		const draft = buildBugDraft(
 			{
 				...report,

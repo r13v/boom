@@ -42,7 +42,7 @@ function pageBody(url: string, t: number, data: string): PageBodyMessage {
 }
 
 describe("page bodies", () => {
-	it("fills a body that CDP lost from what the page read, and keeps a CDP body", () => {
+	it("fills a body that CDP lost from what the page read, and keeps a CDP body [REC-2]", () => {
 		const lost = request(URL_FINISH, 10_000)
 		const kept = request(
 			"https://stage.p.shop.example/api/v2/orders/update/",
@@ -65,7 +65,7 @@ describe("page bodies", () => {
 		expect(kept.responseBody?.data).toBe("cdp")
 	})
 
-	it("ignores a page body of the same URL from another moment", () => {
+	it("ignores a page body of the same URL from another moment [REC-2]", () => {
 		const lost = request(URL_FINISH, 10_000)
 
 		mergePageBodies([lost], [pageBody(URL_FINISH, 60_000, "late")])

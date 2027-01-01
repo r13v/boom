@@ -7,7 +7,7 @@ import {
 	tabIdOf,
 } from "./extension.ts"
 
-test("mock mode answers the recorded API requests from a report and lets the others through", async () => {
+test("mock mode answers the recorded API requests from a report and lets the others through [REC-4]", async () => {
 	const harness = await launchWithExtension()
 	const url = "http://localhost:4410/counter.html"
 	const page = await harness.context.newPage()

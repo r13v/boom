@@ -1,0 +1,15 @@
+# The terms and rules of boom. `norm context` reads them; `norm check` compares them with the documents, the tests
+# and the code; `norm skill` is the guide.
+include: ["norm/*.yaml"]
+docs: ["AGENTS.md", "README.md", "docs/*.md"]
+code: ["src/**/*.ts", "src/**/*.tsx"]
+tests:
+  # A test names its rules in its title: "refuses a link that is not https [PLG-5]".
+  - files: "src/**/*.test.ts"
+    mark: '\[[A-Z]+-[^\]]*\]'
+  - files: "e2e/*.spec.ts"
+    mark: '\[[A-Z]+-[^\]]*\]'
+
+except:
+  - { word: Jam, phrase: Jam player, because: The name of another product whose player boom follows. }
+  - { word: Jam, phrase: Jam and Chrome DevTools, because: The name of another product whose type chips boom follows. }

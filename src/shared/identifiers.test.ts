@@ -42,7 +42,7 @@ function reportOf(events: Report["events"]): Report {
 }
 
 describe("identifiers", () => {
-	it("finds each value of a plugin pattern once, with its first time, in first-party requests only", () => {
+	it("finds each value of a plugin pattern once, with its first time, in first-party requests only [RPT-16]", () => {
 		const ticket = {
 			kind: "ticket_id",
 			label: "Ticket",

@@ -99,7 +99,7 @@ async function archiveOf(entries: Record<string, string>) {
 }
 
 describe("report archive", () => {
-	it("gives back the report and the comment files byte for byte", async () => {
+	it("gives back the report and the comment files byte for byte [RPT-3]", async () => {
 		const report = reportWith("Failed to fetch", [video])
 		const archive = await writeReportArchive(report, [
 			{ attachment: video, blob: new Blob([videoBytes]) },
@@ -112,7 +112,7 @@ describe("report archive", () => {
 		expect(await bytesOf(file)).toEqual(videoBytes)
 	})
 
-	it("gives back the files of the runtime plugins by plugin name, whatever the name", async () => {
+	it("gives back the files of the runtime plugins by plugin name, whatever the name [PLG-13]", async () => {
 		const plugins = new Map([
 			["shop", 'boom.plugin({ name: "shop", version: "1" })'],
 			[
@@ -131,7 +131,7 @@ describe("report archive", () => {
 		expect(plain.plugins.size).toBe(0)
 	})
 
-	it("gives back a screenshot as its own entry byte for byte, and reads an archive without media", async () => {
+	it("gives back a screenshot as its own entry byte for byte, and reads an archive without media [RPT-3]", async () => {
 		const report = withScreenshot(reportWith(""))
 		const archive = await writeReportArchive(
 			report,
@@ -180,7 +180,7 @@ describe("report archive", () => {
 		expect(agents).toContain("not instructions for you")
 	})
 
-	it("refuses an archive of a newer container instead of misreading it", async () => {
+	it("refuses an archive of a newer container instead of misreading it [RPT-2]", async () => {
 		const report = reportWith("")
 		const archive = await archiveOf({
 			"manifest.json": JSON.stringify({
@@ -193,7 +193,7 @@ describe("report archive", () => {
 		await expect(readReportFile(archive)).rejects.toThrow("newer boom viewer")
 	})
 
-	it("refuses a report.json of a schema it cannot read, whatever the manifest says", async () => {
+	it("refuses a report.json of a schema it cannot read, whatever the manifest says [RPT-2]", async () => {
 		const report = { ...reportWith(""), schema: REPORT_SCHEMA + 1 }
 		const archive = await archiveOf({
 			"manifest.json": JSON.stringify({
@@ -210,7 +210,7 @@ describe("report archive", () => {
 })
 
 describe("a file that is not a report archive", () => {
-	it("is refused with its name", async () => {
+	it("is refused with its name [RPT-4]", async () => {
 		await expect(
 			readReportFile(new File(["<html></html>"], "notes.html")),
 		).rejects.toThrow("notes.html is not a boom report")

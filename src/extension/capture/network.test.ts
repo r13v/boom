@@ -88,7 +88,7 @@ describe("network collector", () => {
 		)
 	})
 
-	it("keeps each redirect hop as its own request", async () => {
+	it("keeps each redirect hop as its own request [REC-5]", async () => {
 		const { events, collector, send } = collect("ok")
 
 		collector.onRequestWillBeSent("", request("1", MONOTONIC), send)
@@ -241,7 +241,7 @@ describe("network collector", () => {
 		})
 	})
 
-	it("gives each redirect hop its own ExtraInfo even when it arrives after the next hop starts", async () => {
+	it("gives each redirect hop its own ExtraInfo even when it arrives after the next hop starts [REC-5]", async () => {
 		const { events, collector, send } = collect("ok")
 
 		collector.onRequestWillBeSent("", request("1", MONOTONIC), send)

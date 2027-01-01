@@ -90,7 +90,7 @@ function nodes(events: eventWithTime[]) {
 }
 
 describe("offline replay", () => {
-	it("serves stored assets as local URLs and empties every other resource URL", async () => {
+	it("serves stored assets as local URLs and empties every other resource URL [RPT-1]", async () => {
 		const [logo, pixel, stylesheet, , link] = nodes(
 			serveEventsOffline(
 				[meta, snapshot] as eventWithTime[],

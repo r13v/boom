@@ -79,7 +79,7 @@ const report: Report = {
 describe("trimming a report in the editor", () => {
 	const trimmed = trimReport(report, 25, 40)
 
-	it("keeps each tab renderable from its last full snapshot and the active tab", () => {
+	it("keeps each tab renderable from its last full snapshot and the active tab [RPT-5]", () => {
 		expect(trimmed.meta).toMatchObject({ startedAt: 25, endedAt: 40 })
 		expect(
 			trimmed.events.map((event) =>
@@ -99,7 +99,7 @@ describe("trimming a report in the editor", () => {
 		])
 	})
 
-	it("moves event comments to the new event index and keeps comments outside the range on the report", () => {
+	it("moves event comments to the new event index and keeps comments outside the range on the report [RPT-7]", () => {
 		expect(trimmed.comments?.map((comment) => comment.target)).toEqual([
 			{ kind: "event", index: 7, t: 30 },
 			{ kind: "report" },
@@ -142,7 +142,7 @@ describe("context outside the part", () => {
 	const withContext = { ...report, events: [...report.events, failed] }
 	withContext.events.sort((a, b) => a.t - b.t)
 
-	it("keeps actions, console and tab switches outside the part as context, and the part itself as before", () => {
+	it("keeps actions, console and tab switches outside the part as context, and the part itself as before [RPT-6]", () => {
 		const trimmed = trimReport(withContext, 25, 40, true)
 
 		expect(
@@ -153,7 +153,7 @@ describe("context outside the part", () => {
 		expect(trimmed.events).toEqual(trimReport(withContext, 25, 40).events)
 	})
 
-	it("drops everything outside the part when QA turns the context off", () => {
+	it("drops everything outside the part when QA turns the context off [RPT-6]", () => {
 		expect(trimReport(withContext, 25, 40)).not.toHaveProperty("context")
 	})
 })

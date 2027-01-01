@@ -51,7 +51,7 @@ describe("data-layer plugin", () => {
 		expect(page.dataLayer).toHaveLength(3)
 	})
 
-	it("passes the push to the page when an item cannot be recorded", () => {
+	it("passes the push to the page when an item cannot be recorded [PLG-1]", () => {
 		const events: ReportEvent[] = []
 		const page = recordInto(events)
 		const unserializable = {

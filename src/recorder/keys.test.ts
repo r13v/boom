@@ -15,7 +15,7 @@ const press = (key: string, target: object, extra = {}) => ({
 const password = { tagName: "INPUT", type: "password" }
 
 describe("recorded keys", () => {
-	it("masks the characters of a password, also inside a shadow root, as the replay masks the field", () => {
+	it("masks the characters of a password, also inside a shadow root, as the replay masks the field [REC-12]", () => {
 		expect(keyEvent(press("s", password), 1)).toEqual({
 			kind: "key",
 			t: 1,

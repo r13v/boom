@@ -49,7 +49,7 @@ const report: Report = {
 }
 
 describe("environment facts", () => {
-	it("keeps the facts of the other plugins when one throws, one never answers and one answers with fields and items of a wrong shape", async () => {
+	it("keeps the facts of the other plugins when one throws, one never answers and one answers with fields and items of a wrong shape [PLG-10]", async () => {
 		vi.useFakeTimers()
 		vi.spyOn(console, "warn").mockImplementation(() => {})
 		const answer = environmentFacts(report, { locale: "en" })

@@ -18,7 +18,7 @@ export type Chapter = {
 }
 
 /**
- * The report as scenes: a chapter starts at a page load, a tab switch or after an idle gap. Its title is the page
+ * The chapters of a report: a chapter starts at a page load, a tab switch or after an idle gap. Its title is the page
  * path or the first action, and it counts what happened in it.
  */
 export function chaptersOf(

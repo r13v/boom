@@ -14,7 +14,7 @@ describe("plugin data", () => {
 		tab: { title: "Shop", render: () => {} },
 	}
 
-	it("survives JSON, so a context that never runs the file reads the same patterns", () => {
+	it("survives JSON, so a context that never runs the file reads the same patterns [PLG-2]", () => {
 		const read = pluginOf(JSON.parse(JSON.stringify(dataOf(plugin))))
 
 		expect(read.identifiers?.[0]?.pattern).toEqual(/order_(\w+)/gi)
@@ -36,7 +36,7 @@ describe("plugin data", () => {
 		})
 	})
 
-	it("refuses a file that declares no name or a pattern that is not a RegExp", () => {
+	it("refuses a file that declares no name or a pattern that is not a RegExp [PLG-7]", () => {
 		expect(() => dataOf({ version: "1" } as Plugin)).toThrow("no name")
 		expect(() =>
 			dataOf({
@@ -47,7 +47,7 @@ describe("plugin data", () => {
 		).toThrow()
 	})
 
-	it("keeps one file per link and one plugin per name when a file is installed", () => {
+	it("keeps one file per link and one plugin per name when a file is installed [PLG-8]", () => {
 		const file = (
 			source: string,
 			names: string[],

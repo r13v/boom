@@ -9,7 +9,7 @@ type HookWindow = Window & {
 }
 
 describe("plugin registry", () => {
-	it("records a Redux store and a zustand store on one page through the shared devtools global", async () => {
+	it("records a Redux store and a zustand store on one page through the shared devtools global [PLG-11]", async () => {
 		const events: ReportEvent[] = []
 		const page = globalThis as unknown as HookWindow
 		// The registry order of the two plugins that share the Redux DevTools global; the others need a DOM.

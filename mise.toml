@@ -1,6 +1,7 @@
 [tools]
 node = "26.13.0"
 hk = "2.11.1"
+"github:r13v/norm" = "0.11.2"
 
 [env]
 # hk steps call the local Biome, Knip and TypeScript.
@@ -21,9 +22,9 @@ depends = ["install"]
 run = "npm run dev"
 
 [tasks.verify]
-description = "Typecheck, unit tests, Biome, Knip, build"
+description = "Typecheck, unit tests, Biome, Knip, build, then the norm against the documents, the tests and the code"
 depends = ["install"]
-run = "npm run verify"
+run = ["npm run verify", "norm check -since origin/main"]
 
 [tasks.e2e]
 description = "Build, then Playwright with the built extension"

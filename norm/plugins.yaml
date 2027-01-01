@@ -1,0 +1,30 @@
+is: How a plugin records in the page and tells the viewer about the stand, and how a runtime plugin reaches boom.
+terms:
+  Plugin:
+    is: "A module that teaches boom about a library or a product: it records events and snapshots in the page and tells the viewer what the stand of a report is."
+    banned: [integration, adapter]
+    avoid: [tracker]
+    code: ["src/shared/plugin.ts#Plugin"]
+  Runtime plugin:
+    is: A plugin that QA adds in a JavaScript file, alone or with other plugins, without a build of boom; a report carries the files of the runtime plugins installed at save.
+    banned: [user script, add-on]
+    avoid: [extension]
+    code: ["src/shared/plugin-data.ts#PluginFile"]
+  Plugin frame:
+    is: The isolated page where boom runs the viewer part of a runtime plugin.
+    avoid: [sandbox, worker]
+
+rules:
+  PLG-1: "A plugin failure never stops the recording or breaks the page: the recorder isolates each plugin and records the failure as an event."
+  PLG-2: boom evaluates the file of a runtime plugin only in the recorded page and in a plugin frame, never in the service worker or in a page of the extension or the viewer; the other contexts read its data fields.
+  PLG-3: A plugin frame cannot send a request.
+  PLG-4: The viewer runs a plugin file that a report carries only after the user agrees.
+  PLG-5: A link to a file of runtime plugins is `https`, or `localhost` for the author of a plugin, because the file runs in every armed page.
+  PLG-6: A link that fails, or gives a file that is not a file of plugins, keeps the installed file, and the plugins page says why.
+  PLG-7: A plugin file that throws, registers no plugin, has a plugin without a name or a version, names two plugins alike, or takes the name of a plugin of the build is refused with the error.
+  PLG-8: A new plugin file replaces the file of the same link and every file that has a plugin of one of its names.
+  PLG-9: A report lists only the plugins that emitted, took a snapshot or failed, each with its own version.
+  PLG-10: A plugin that throws or does not answer in time adds no environment facts, and a field of a wrong shape is left out; the other plugins still answer.
+  PLG-11: Plugins that need one page global each chain to the accessor that is there, so they record together and a real devtools extension that loads later still works.
+  PLG-12: The report keeps the latest snapshot of every plugin key, also when it is older than the window.
+  PLG-13: A report carries the files of the runtime plugins that were installed at the save.

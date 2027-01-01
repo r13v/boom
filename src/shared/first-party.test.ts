@@ -5,7 +5,7 @@ const PAGE = "https://shop.stage.example.com/cart"
 const DOMAINS = ["examplecdn.net"]
 
 describe("first-party requests", () => {
-	it("treats the site of the page and the sites that a plugin names as first party, and the rest as third party", () => {
+	it("treats the site of the page and the sites that a plugin names as first party, and the rest as third party [RPT-15]", () => {
 		expect(isFirstParty("https://api.example.com/v1/cart", PAGE, DOMAINS)).toBe(
 			true,
 		)

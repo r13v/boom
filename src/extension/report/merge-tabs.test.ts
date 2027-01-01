@@ -25,7 +25,7 @@ describe("one report of a tab group", () => {
 		).toEqual({ events })
 	})
 
-	it("tags events with the report index of their tab and orders them in time", () => {
+	it("tags events with the report index of their tab and orders them in time [REC-8]", () => {
 		const group = createTabGroup(10)
 		joinTabGroup(group, 20, 10, 3)
 		noteTabEvent(group, 20, "activated", 3)
@@ -60,7 +60,7 @@ describe("one report of a tab group", () => {
 		).toEqual(["0:Card", "1:opened", "1:activated", "1:Reserve", "1:closed"])
 	})
 
-	it("drops tab events before the window", () => {
+	it("drops tab events before the window [REC-8]", () => {
 		const group = createTabGroup(10)
 		joinTabGroup(group, 20, 10, 1)
 		const merged = mergeTabs(
