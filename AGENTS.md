@@ -19,7 +19,7 @@ boom is a Chrome extension for QA: it records a bug on a test stand and saves on
 Use the tools from `mise.toml` (`mise install`: Node.js and hk, whose Git hooks are in `hk.pkl`), npm and local dependencies (`npm ci`; `prepare` runs `wxt prepare`). The tasks in `mise.toml` run `npm ci` when `package-lock.json` changes.
 
 - During work: run only the checks that the change needs, and only on the changed files: `npx --no-install biome check <files>`, `npx --no-install vitest run <test files>`, and `npm run typecheck` when types or exports change. A documentation-only edit needs no code checks. Do not format unrelated files.
-- At the end of the task, once: `mise run verify` — TypeScript, unit tests, Biome, Knip, production build of the viewer and the extension, then `norm check -since origin/main`.
+- At the end of the task, once: `mise run verify` — TypeScript, unit tests, Biome, Knip, production build of the viewer and the extension, then `norm check`.
 - When the change affects capture, plugins or the viewer, also run `mise run e2e` at the end.
 - Run checks without approval.
 

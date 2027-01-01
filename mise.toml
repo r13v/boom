@@ -24,7 +24,7 @@ run = "npm run dev"
 [tasks.verify]
 description = "Typecheck, unit tests, Biome, Knip, build, then the norm against the documents, the tests and the code"
 depends = ["install"]
-run = ["npm run verify", "norm check -since origin/main"]
+run = ["npm run verify", "norm check"]
 
 [tasks.e2e]
 description = "Build, then Playwright with the built extension"
