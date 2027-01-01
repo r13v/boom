@@ -210,7 +210,7 @@ describe("test cases for the generators", () => {
 		)
 	})
 
-	it("keep the headings that the generators parse in English and write the rest in the chosen language", () => {
+	it("keep the headings that the generators parse in English and write the rest in the chosen language [RPT-13]", () => {
 		const headings = (text: string) =>
 			text.split("\n").filter((line) => line.startsWith("## "))
 

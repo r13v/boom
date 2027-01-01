@@ -46,7 +46,7 @@ function stubBuiltInAi() {
 	Object.defineProperty(window, "Translator", { value: translator })
 }
 
-test("an instruction rewrites the test case on the computer and keeps its English headings in Russian", async () => {
+test("an instruction rewrites the test case on the computer and keeps its English headings in Russian [RPT-13]", async () => {
 	const harness = await launchWithExtension()
 	await harness.context.addInitScript(stubBuiltInAi)
 	const page = await harness.context.newPage()

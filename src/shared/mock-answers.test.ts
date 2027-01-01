@@ -81,7 +81,7 @@ describe("mock answers", () => {
 		]),
 	)
 
-	it("keeps full first-party answers without cookies and encodings, and counts the rest", () => {
+	it("keeps full first-party answers without cookies and encodings, and counts the rest [REC-4]", () => {
 		expect(set.answers).toHaveLength(3)
 		expect(set.skipped).toBe(1)
 		expect(set.hosts).toEqual(["shop.dev.stand.test"])
@@ -90,7 +90,7 @@ describe("mock answers", () => {
 		])
 	})
 
-	it("answers repeated requests in recorded order, ignores cache busters, then repeats the last answer", () => {
+	it("answers repeated requests in recorded order, ignores cache busters, then repeats the last answer [REC-4]", () => {
 		const answer = createMockMatcher(set.answers)
 		const poll = () =>
 			text(

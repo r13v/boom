@@ -1,0 +1,58 @@
+is: The report file, what QA does with it in the editor and what the viewer shows from it.
+terms:
+  Report:
+    is: One zip archive with the replay, console, network, actions, environment and plugin data of one bug; the viewer on the boom site opens it.
+    banned: [Jam]
+    avoid: [artifact, recording]
+    code: ["src/shared/report.ts#Report"]
+  Editor:
+    is: The page where QA keeps a part of an Instant Replay, adds comments and exports the report.
+    banned: [trimmer, studio]
+  Context:
+    is: The requests, console entries and steps of an exported report outside the part that QA kept in the editor, stored without the replay.
+    banned: [surroundings, extra events]
+  Comment:
+    is: A note of QA in a report, on the whole report, a moment of the replay or one event, with any files attached, a voice note, or a drawing over the replay.
+    avoid: [annotation, note]
+    code: ["src/shared/report.ts#ReportComment"]
+  Environment:
+    is: "The stand configuration that changes behavior: the cookies that route to a backend or change the page, and what the plugins know about the stand, such as the build and the experiment groups."
+    avoid: [context, config]
+    code: ["src/shared/environment.ts#Environment"]
+  Signal:
+    is: "A suspicious moment that leaves no error, computed from the report: a rage click, a dead click, an error inside a successful answer, a slow or heavy answer, a cookie or answer that Chrome blocked, a frozen page, a busy main thread, a growing JS heap."
+    avoid: [warning, issue, problem]
+    code: ["src/shared/signals.ts#Signal"]
+  Chapter:
+    is: A part of a report between two page loads, tab switches or long pauses, titled by its page or first step.
+    banned: [scene]
+    avoid: [segment, section]
+    code: ["src/viewer/lib/chapters.ts#Chapter"]
+  Demo report:
+    is: A sample report of a hotel search on a test stand that the start page of the boom site opens for people who have no report of their own.
+    avoid: [example, sample, showcase]
+  Bug draft:
+    is: Text for a bug description in a tracker that boom builds from the facts of a report.
+    avoid: [ticket, summary]
+  Instruction:
+    is: "Text of QA that tells the on-device model of Chrome how to rewrite one kind of document: the bug draft, the test case or the business case."
+    banned: [preset]
+    avoid: [prompt, template]
+
+rules:
+  RPT-1: The viewer is a static site. It reads a report only from a file that the user opens or from the demo report of the site, and sends no report data over the network; its only requests load its own files, and the replay never tries a load.
+  RPT-2: "The report archive and the event schema have versions. boom has no users yet, so the viewer reads only the current version of both: it refuses a newer container and a `report.json` of another schema instead of misreading them."
+  RPT-3: The archive gives back the report, the comment files and the screenshots byte for byte.
+  RPT-4: A file that is not a report archive is refused with its name, and a report that is open stays open.
+  RPT-5: A report that QA cut in the editor keeps each tab renderable from its last full snapshot.
+  RPT-6: The context keeps the actions, console entries and tab switches outside the kept part, without the replay; with the context off, nothing outside the part stays.
+  RPT-7: After a cut, a comment on an event points at the same event, and a comment outside the kept part moves to the whole report.
+  RPT-8: A dead click is a click on an interactive element after which nothing happened; a click that sent a request, changed the page or opened a tab is not one.
+  RPT-9: The signals of slow and heavy answers count first-party answers only.
+  RPT-10: The title of the bug draft names a first-party failure; third-party noise is only counted, and a signal stays out of the title.
+  RPT-11: The environment snippet restores the routing cookies that a script can set and only names the HttpOnly ones; it carries no session cookie.
+  RPT-12: The localStorage lines of the environment snippet refuse to write on another origin.
+  RPT-13: A rewrite by an instruction keeps the English headings of a test case, because the test generators parse them.
+  RPT-14: After one online visit the viewer opens a report offline; a build whose bundles did not arrive, or another file of the site, does not replace the build that works offline.
+  RPT-15: A request is first party when it goes to the site of the page or to a site that a plugin names; every other request is third party.
+  RPT-16: boom finds each identifier of a plugin pattern once, with its first time, in first-party requests only.

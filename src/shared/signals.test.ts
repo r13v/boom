@@ -76,14 +76,14 @@ const kinds = (report: Report) =>
 	signalsOf(report, en).map((signal) => signal.kind)
 
 describe("signals", () => {
-	it("marks a click on a button after which nothing happened, but not a click that sent a request or changed the page", () => {
+	it("marks a click on a button after which nothing happened, but not a click that sent a request or changed the page [RPT-8]", () => {
 		expect(kinds(reportOf([click(1000)]))).toEqual(["dead-click"])
 		expect(kinds(reportOf([click(1000), request(1500, {})]))).toEqual([])
 		expect(kinds(reportOf([click(1000), mutation(1800)]))).toEqual([])
 		expect(kinds(reportOf([click(1000, "Hotel name", "")]))).toEqual([])
 	})
 
-	it("does not mark a click that opened a tab, as a hotel card on the SERP does", () => {
+	it("does not mark a click that opened a tab, as a hotel card on the SERP does [RPT-8]", () => {
 		const card = click(1000, "Hotel Roma", "link")
 
 		expect(
@@ -129,7 +129,7 @@ describe("signals", () => {
 		])
 	})
 
-	it("marks slow and uncompressed heavy first-party answers only", () => {
+	it("marks slow and uncompressed heavy first-party answers only [RPT-9]", () => {
 		expect(
 			kinds(
 				reportOf([

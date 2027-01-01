@@ -43,7 +43,7 @@ describe("redux plugin", () => {
 		expect(store.getState()).toBe(1)
 	})
 
-	it("keeps a real Redux DevTools extension working when it loads after the recorder", () => {
+	it("keeps a real Redux DevTools extension working when it loads after the recorder [PLG-11]", () => {
 		const events: ReportEvent[] = []
 		const page = recordInto(events)
 		const seenByDevtools: string[] = []

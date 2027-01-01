@@ -31,7 +31,7 @@ async function replayImageWidth(viewer: Page) {
 	return frame.evaluate(() => document.querySelector("img")?.naturalWidth ?? 0)
 }
 
-test("a report opens in the viewer without loads beyond the viewer, CSP refusals or broken images", async () => {
+test("a report opens in the viewer without loads beyond the viewer, CSP refusals or broken images [RPT-1]", async () => {
 	const page = await harness.context.newPage()
 	const url = "http://localhost:4410/redux.html"
 	await page.goto(url)
@@ -137,7 +137,7 @@ test("past the last DOM change of a tab the playing replay keeps its DOM, so ima
 	await close()
 })
 
-test("Instant Replay of a page loaded before the window keeps its state snapshot and images", async () => {
+test("Instant Replay of a page loaded before the window keeps its state snapshot and images [PLG-12]", async () => {
 	const page = await harness.context.newPage()
 	const url = "http://localhost:4410/redux.html?instant-replay"
 	await page.goto(url)
@@ -294,7 +294,7 @@ test("the timeline marks a dead click, a slow answer and an error inside a 200 a
 	await close()
 })
 
-test("the viewer opens a report offline after one online visit of its site", async () => {
+test("the viewer opens a report offline after one online visit of its site [RPT-14]", async () => {
 	const page = await harness.context.newPage()
 	const url = "http://localhost:4410/redux.html?offline-viewer"
 	await page.goto(url)
@@ -332,7 +332,7 @@ test("the viewer opens a report offline after one online visit of its site", asy
 	await browser.close()
 })
 
-test("a new build whose bundles did not arrive does not replace the build that works offline", async () => {
+test("a new build whose bundles did not arrive does not replace the build that works offline [RPT-14]", async () => {
 	const browser = await chromium.launch()
 	const context = await browser.newContext()
 	const viewer = await context.newPage()
@@ -360,7 +360,7 @@ test("a new build whose bundles did not arrive does not replace the build that w
 	await browser.close()
 })
 
-test("opening another file of the site does not replace the viewer that works offline", async () => {
+test("opening another file of the site does not replace the viewer that works offline [RPT-14]", async () => {
 	const browser = await chromium.launch()
 	const context = await browser.newContext()
 	const viewer = await context.newPage()
@@ -433,7 +433,7 @@ test("the showcase of the start page stays visible when another part of the repo
 	await browser.close()
 })
 
-test("a dropped file that is not a report shows an error over the report that stays open", async () => {
+test("a dropped file that is not a report shows an error over the report that stays open [RPT-4]", async () => {
 	const page = await harness.context.newPage()
 	const url = "http://localhost:4410/redux.html?broken-drop"
 	await page.goto(url)
@@ -842,7 +842,7 @@ test("the replay shows what QA typed, also into a field that the page formats an
 	await close()
 })
 
-test("the player shows the keys that QA pressed with a password masked, and a button hides them", async () => {
+test("the player shows the keys that QA pressed with a password masked, and a button hides them [REC-12]", async () => {
 	const page = await harness.context.newPage()
 	const url = "http://localhost:4410/typing.html?keys"
 	await page.goto(url)

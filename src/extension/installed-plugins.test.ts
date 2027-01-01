@@ -31,7 +31,7 @@ describe("refresh of linked plugins", () => {
 		).toEqual([{ ...linked, source: "v2", plugins: [data("shop", "2")] }, file])
 	})
 
-	it("keeps the installed file and says why when the link fails or gives a file that is not a plugin", async () => {
+	it("keeps the installed file and says why when the link fails or gives a file that is not a plugin [PLG-6]", async () => {
 		const offline = await refreshedPlugins(
 			[linked],
 			async () => Promise.reject(new Error("offline")),
@@ -54,7 +54,7 @@ describe("refresh of linked plugins", () => {
 		).toEqual([linked])
 	})
 
-	it("refuses a link that is not https, because the file runs in every armed page", async () => {
+	it("refuses a link that is not https, because the file runs in every armed page [PLG-5]", async () => {
 		await expect(loadPlugin("http://plugins.example/shop.js")).rejects.toThrow(
 			"https://",
 		)

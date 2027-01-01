@@ -91,7 +91,7 @@ test("a saved report matches what the browser did", async () => {
 	await harness.close()
 })
 
-test("two saves at once produce two complete reports", async () => {
+test("two saves at once produce two complete reports [REC-15]", async () => {
 	const harness = await launchWithExtension()
 	const page = await harness.context.newPage()
 	await page.goto(PAGE)
@@ -187,7 +187,7 @@ test("the body of a request that a navigation follows stays in the report", asyn
 	})
 })
 
-test("a tab that an armed page opens joins one report with tab switches", async () => {
+test("a tab that an armed page opens joins one report with tab switches [REC-8]", async () => {
 	const harness = await launchWithExtension()
 	const serp = await harness.context.newPage()
 	const serpUrl = "http://localhost:4410/serp.html"
@@ -285,7 +285,7 @@ test("a tab that an armed page opens joins one report with tab switches", async 
 	await browser.close()
 })
 
-test("a heavy page makes the recording degrade and say so, while network and console stay complete", async () => {
+test("a heavy page makes the recording degrade and say so, while network and console stay complete [REC-9]", async () => {
 	const harness = await launchWithExtension()
 	const page = await harness.context.newPage()
 	const url = "http://localhost:4410/heavy.html"

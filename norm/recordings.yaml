@@ -1,0 +1,54 @@
+is: From an armed tab to the events that a save takes. boom records a bug that QA finds on a test stand.
+terms:
+  Recording:
+    is: The capture that QA starts and stops in one tab; a recording becomes a report when QA saves it.
+    avoid: [session, capture]
+  Instant Replay:
+    is: A recording of the last minutes before QA pressed the button, taken from a local rolling buffer, like a dashcam.
+    banned: [rewind]
+    avoid: [buffer]
+  Tab group:
+    is: The armed tab and every tab opened from a tab of the group; one report holds them all with the switches between them.
+    avoid: [session, window]
+    code: ["src/extension/capture/tab-group.ts#TabGroup"]
+  Event:
+    is: "One timestamped item in a recording: a DOM change, a console entry, a request, an action or a plugin entry."
+    avoid: [log, record]
+    code: ["src/shared/report.ts#ReportEvent"]
+  Action:
+    is: "A user step in a recording that the viewer shows in words: a click, an input, a navigation."
+    banned: [user event]
+    avoid: [interaction]
+    code: ["src/shared/report.ts#ActionEvent"]
+  Mock mode:
+    is: Arming a tab so that its API requests get the recorded answers of a loaded report instead of the backend's.
+    banned: [replay mode, fake backend]
+    avoid: [stub]
+    code: ["src/shared/mock-answers.ts#MockSet"]
+  Debug log:
+    is: boom's own record of what it did in the tabs (arming, debugger sessions, plugins, saves) that QA turns on and exports as a separate file to debug boom; it holds no page data.
+    banned: [diagnostics]
+    avoid: [trace, log]
+    code: ["src/shared/debug-log.ts#DebugLogFile"]
+
+rules:
+  REC-1:
+    text: Network and console come from the Chrome DevTools Protocol; page patches capture only what CDP does not see.
+    untested: A choice of the data channel; a test sees the events, not which channel they came through.
+  REC-2: The save fills a response body that CDP lost from what the page read at the same moment; a CDP body always wins.
+  REC-3:
+    text: "The extension sends nothing over the network: the only way a report leaves the browser is the file that QA downloads. Its only requests of its own read the files of the runtime plugins that the user linked."
+    untested: No test watches the requests of the extension itself; the permission list in `wxt.config.ts` and review keep it.
+  REC-4: Mock mode answers only first-party XHR and Fetch requests that have a full recorded body, without Set-Cookie and content encodings, in recorded order and then the last answer again; every other request goes to the network.
+  REC-5: Each redirect hop of a request is a request of its own in the report, with its own wire headers.
+  REC-6: The events of a tab start at the last full snapshot at or before the start of the window, or at the first snapshot that the buffer has, so the replay can render.
+  REC-7: When the recorder batches pass the memory limit, the buffer starts at the earliest later full snapshot from which they fit, or at the newest one; a batch counts whole while any event of it stays.
+  REC-8: A save in any tab of a tab group writes one report of every tab in it, with the events in time order and a window that starts at the same time in every tab.
+  REC-9: A recording degrades once on a very slow snapshot and keeps that level; network and console stay complete.
+  REC-10: On a host where QA keeps the full recording, the recorder only warns and never degrades.
+  REC-11: A line of the debug log holds names, URLs, counts and error messages, never bodies, cookies or plugin values.
+  REC-12: boom masks the characters of a password, in the replay and in the recorded keys, also inside a shadow root; it masks nothing else.
+  REC-13: When the screenshots pass the media budget, the oldest automatic ones go first, then the others.
+  REC-14: A frame of another extension pauses the recording of the tab instead of disarming it; the buffer stays, a save still works, and the recording resumes when the frame is gone.
+  REC-15: Two saves at once produce two complete reports.
+  REC-16: Every video segment is a complete file, also when a timer flush and a save flush meet.

@@ -31,7 +31,7 @@ const exportLog = () =>
 		chrome.runtime.sendMessage({ type: "debug-log" }),
 	)
 
-test("the debug log holds boom, recorder and plugin lines, survives a service worker restart and keeps page data out", async () => {
+test("the debug log holds boom, recorder and plugin lines, survives a service worker restart and keeps page data out [REC-11]", async () => {
 	await harness.control.evaluate(() =>
 		chrome.storage.local.set({ debugLog: true }),
 	)

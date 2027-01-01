@@ -100,7 +100,7 @@ async function settle() {
 }
 
 describe("video segments", () => {
-	it("keeps every segment whole when a timer flush and a save flush meet", async () => {
+	it("keeps every segment whole when a timer flush and a save flush meet [REC-16]", async () => {
 		await startVideo({
 			target: "offscreen",
 			type: "start-video",

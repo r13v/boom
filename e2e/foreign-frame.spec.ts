@@ -30,7 +30,7 @@ const addFrame = (page: Page, src: string) =>
 		document.body.append(frame)
 	}, src)
 
-test("a frame of another extension pauses the recording; the buffer saves and the recording resumes", async () => {
+test("a frame of another extension pauses the recording; the buffer saves and the recording resumes [REC-14]", async () => {
 	const harness = await launchWithExtension({ alsoLoad: [FOREIGN] })
 	const page = await harness.context.newPage()
 	await page.goto(PAGE)
@@ -142,7 +142,7 @@ test("a frame of another extension pauses the recording; the buffer saves and th
 	expect(second.assets.map((asset) => asset.url)).toContain(LATE_STYLESHEET)
 })
 
-test("a page that has the frame from the start pauses at once and names the extension", async () => {
+test("a page that has the frame from the start pauses at once and names the extension [REC-14]", async () => {
 	const harness = await launchWithExtension({ alsoLoad: [FOREIGN] })
 	const page = await harness.context.newPage()
 	await page.goto(PAGE)

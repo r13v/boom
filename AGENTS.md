@@ -12,14 +12,14 @@ boom is a Chrome extension for QA: it records a bug on a test stand and saves on
 6. **Read before writing.** Before a change, read the affected exports, their direct consumers and the shared utilities. Do not replace a contract that you do not understand with a guess.
 7. **Test intent.** Test the domain reason for the behavior: a test must catch a broken invariant, not reproduce the implementation. Do not add an artificial test for a simple text edit.
 8. **Match conventions.** Follow the existing patterns and Biome. Discuss a harmful convention explicitly; do not silently create a second style.
-9. **Keep the glossary current.** When a change adds or renames a domain term or changes its meaning, update `CONTEXT.md` in the same change, as `glossary-format.md` specifies.
+9. **Keep the norm current.** The terms and rules of boom are in `norm.yaml` and `norm/*.yaml`. Before you change a file, run `norm context <file>`. When a change adds or renames a domain term, changes its meaning or changes a rule, update the norm in the same change; a human decides a term. For more instructions, run `norm skill`.
 
 ## Commands and checks
 
 Use the tools from `mise.toml` (`mise install`: Node.js and hk, whose Git hooks are in `hk.pkl`), npm and local dependencies (`npm ci`; `prepare` runs `wxt prepare`). The tasks in `mise.toml` run `npm ci` when `package-lock.json` changes.
 
 - During work: run only the checks that the change needs, and only on the changed files: `npx --no-install biome check <files>`, `npx --no-install vitest run <test files>`, and `npm run typecheck` when types or exports change. A documentation-only edit needs no code checks. Do not format unrelated files.
-- At the end of the task, once: `mise run verify` — TypeScript, unit tests, Biome, Knip, production build of the viewer and the extension.
+- At the end of the task, once: `mise run verify` — TypeScript, unit tests, Biome, Knip, production build of the viewer and the extension, then `norm check`.
 - When the change affects capture, plugins or the viewer, also run `mise run e2e` at the end.
 - Run checks without approval.
 
@@ -29,9 +29,6 @@ Always run `tree docs` at the beginning (without `tree`: `find docs -name '*.md'
 
 ## Invariants
 
-- A plugin failure never stops the recording: the recorder isolates each plugin and records the failure as an event.
-- The viewer is a static site on the boom Pages site. It reads a report only from a file that the user opens or from the demo report of the site, and sends no report data over the network; its only requests load its own files.
-- The report archive and the event schema have versions. boom has no users yet, so the viewer reads only the current version of both.
-- Network and console come from the Chrome DevTools Protocol; page patches capture only what CDP does not see.
-- boom evaluates the file of a runtime plugin only in the recorded page and in a plugin frame, never in the service worker or in a page of the extension or the viewer (`docs/plugin-api.md` § Runtime plugins).
-- The extension sends nothing over the network: the only way a report leaves the browser is the file that QA downloads. Its only requests of its own read the files of the runtime plugins that the user linked.
+The invariants are rules of the norm; a test names each rule that it proves by its ID. `norm context <ID>` prints a rule, and `norm context <topic>` the rules of `recordings`, `reports` or `plugins`.
+
+- Across the whole of boom: PLG-1 (a plugin failure), PLG-2 (where the file of a runtime plugin runs), REC-1 (the Chrome DevTools Protocol as the source), REC-3 (the extension and the network), RPT-1 (the viewer and the network), RPT-2 (versions).

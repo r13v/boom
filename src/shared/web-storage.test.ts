@@ -16,7 +16,7 @@ describe("localStorage in the environment snippet", () => {
 		])
 	})
 
-	it("refuses to write on another origin", () => {
+	it("refuses to write on another origin [RPT-12]", () => {
 		const [guard = ""] = storageSnippetLines("https://www.shop.example", {})
 		const run = (origin: string) => new Function("location", guard)({ origin })
 

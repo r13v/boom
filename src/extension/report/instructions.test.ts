@@ -29,7 +29,7 @@ afterEach(() => {
 })
 
 describe("rewrite", () => {
-	it("keeps the English headings of a case: the test generators parse them", async () => {
+	it("keeps the English headings of a case: the test generators parse them [RPT-13]", async () => {
 		stubChrome()
 
 		const text = await rewrite("short", "testCase", "", "ru", () => {})

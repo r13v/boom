@@ -90,7 +90,7 @@ describe("zustandPlugin", () => {
 		expect(enhancer("next")).toBe("next")
 	})
 
-	it("forwards to a real extension that the page sets later", () => {
+	it("forwards to a real extension that the page sets later [PLG-11]", () => {
 		const { page, events } = setup()
 		const real = { init: vi.fn(), send: vi.fn(), subscribe: vi.fn() }
 		page[EXTENSION_GLOBAL] = Object.assign(() => "enhancer", {
@@ -113,7 +113,7 @@ describe("zustandPlugin", () => {
 		expect(events.some((event) => event.kind === "plugin")).toBe(true)
 	})
 
-	it("coexists with an accessor that another plugin defined", () => {
+	it("coexists with an accessor that another plugin defined [PLG-11]", () => {
 		let stored: unknown
 		const redux = () => "boom-redux-enhancer"
 		const { page, events } = setup((page) => {
@@ -142,7 +142,7 @@ describe("zustandPlugin", () => {
 		).toHaveLength(1)
 	})
 
-	it("reports a non-configurable global instead of breaking the page", () => {
+	it("reports a non-configurable global instead of breaking the page [PLG-1]", () => {
 		const { events } = setup((page) => {
 			Object.defineProperty(page, EXTENSION_GLOBAL, { value: undefined })
 		})

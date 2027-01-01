@@ -10,7 +10,7 @@ const page = {
 }
 
 describe("report", () => {
-	it("lists only plugins that recorded something, with their own versions", () => {
+	it("lists only plugins that recorded something, with their own versions [PLG-9]", () => {
 		const report = buildReport({
 			page,
 			events: [

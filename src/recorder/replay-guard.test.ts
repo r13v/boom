@@ -82,7 +82,7 @@ describe("recording load", () => {
 		expect(checkouts).toBe(1)
 	})
 
-	it("degrades once on a very slow snapshot and keeps the level", () => {
+	it("degrades once on a very slow snapshot and keeps the level [REC-9]", () => {
 		const events: PerformanceEvent[] = []
 		const { page, runTasks } = fakePage()
 
@@ -115,7 +115,7 @@ describe("recording load", () => {
 		])
 	})
 
-	it("only warns on a host where QA keeps the full recording", () => {
+	it("only warns on a host where QA keeps the full recording [REC-10]", () => {
 		const events: PerformanceEvent[] = []
 		const { page, runTasks } = fakePage()
 

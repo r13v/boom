@@ -55,7 +55,7 @@ describe("plugin host debug log", () => {
 		])
 	})
 
-	it("keeps page data out of the log while the report still gets it", () => {
+	it("keeps page data out of the log while the report still gets it [REC-11]", () => {
 		const { events, lines, page } = install([trapPlugin])
 
 		page.fire?.({ secret: "token-123" })
@@ -121,7 +121,7 @@ describe("runtime plugin script", () => {
 		])
 	})
 
-	it("records a file that throws as a failure of its plugins and leaves the page running", () => {
+	it("records a file that throws as a failure of its plugins and leaves the page running [PLG-1]", () => {
 		const { events } = run("missingFunction()")
 
 		expect(events).toMatchObject([

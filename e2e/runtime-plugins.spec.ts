@@ -54,7 +54,7 @@ test.afterAll(async () => {
 	await harness.close()
 })
 
-test("a plugin file installed in the extension records in the page, and its file goes into the report", async () => {
+test("a plugin file installed in the extension records in the page, and its file goes into the report [PLG-13]", async () => {
 	const { report, plugins } = await readDownloadedReport(harness)
 
 	expect(
@@ -80,7 +80,7 @@ test("a plugin file installed in the extension records in the page, and its file
 	expect(saved.bugDraft).toContain("cart: sencha")
 })
 
-test("the viewer runs the plugin of a report only when the user lets it, then shows its facts, its link and its tab", async () => {
+test("the viewer runs the plugin of a report only when the user lets it, then shows its facts, its link and its tab [PLG-4]", async () => {
 	const browser = await chromium.launch()
 	const viewer = await browser.newPage({
 		viewport: { width: 1440, height: 900 },
@@ -113,7 +113,7 @@ test("the viewer runs the plugin of a report only when the user lets it, then sh
 	await browser.close()
 })
 
-test("a plugin installed in the viewer stays after a reload and runs without a question; a broken file is not installed", async () => {
+test("a plugin installed in the viewer stays after a reload and runs without a question; a broken file is not installed [PLG-7]", async () => {
 	const browser = await chromium.launch()
 	const viewer = await browser.newPage({
 		viewport: { width: 1440, height: 900 },
@@ -138,7 +138,7 @@ test("a plugin installed in the viewer stays after a reload and runs without a q
 	await browser.close()
 })
 
-test("the frame of a plugin cannot send a request", async () => {
+test("the frame of a plugin cannot send a request [PLG-3]", async () => {
 	const browser = await chromium.launch()
 	const viewer = await browser.newPage()
 	const leaks: string[] = []
@@ -199,7 +199,7 @@ test("a file of two plugins added by its link gets the newer file of the link", 
 	await page.close()
 })
 
-test("the editor of the extension runs the installed plugin in a plugin frame", async () => {
+test("the editor of the extension runs the installed plugin in a plugin frame [PLG-2]", async () => {
 	const page = await harness.context.newPage()
 	await page.goto(`${SHOP}?editor`)
 	const tabId = await tabIdOf(harness, `${SHOP}?editor*`)
